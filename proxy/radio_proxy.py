@@ -55,6 +55,7 @@ UI_FILE = os.path.join(BASE_DIR, "ui.html")
 PROBE_SECONDS = float(os.environ.get("RADIO_PROXY_PROBE_SECONDS", "6"))
 SWEEP_ENABLED = os.environ.get("RADIO_PROXY_SWEEP", "1").lower() not in ("0", "false", "off", "no")
 SWEEP_INTERVAL = float(os.environ.get("RADIO_PROXY_SWEEP_INTERVAL", "10"))
+SWEEP_SKIP = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP", "86400"))  # 1 天内检测过的跳过
 SWEEP_STATE = {"last_at": None, "last_name": None, "last_status": None}
 
 MAX_SEG_BYTES = 4 * 1024 * 1024
@@ -378,19 +379,34 @@ def build_overview():
         "stations_count": len(rows),
         "stations": rows,
         "sweep": dict(SWEEP_STATE, enabled=SWEEP_ENABLED, interval=SWEEP_INTERVAL,
-                      paused=PROXY.session is not None),
+                      skip_seconds=SWEEP_SKIP, paused=PROXY.session is not None),
     }
 
 
+def _ts(val):
+    try:
+        return time.mktime(time.strptime(val, "%Y-%m-%dT%H:%M:%S"))
+    except Exception:
+        return 0.0
+
+
 def _pick_next_station():
-    """选最久未检测的一台；跳过正在检测的与当前代理会话的源（不打扰播放）。"""
+    """选最久未检测的一台；跳过 1 天内检测过的、正在检测的与当前代理会话的源。"""
     rows = [s for s in load_stations() if isinstance(s, dict) and s.get("url")]
     if not rows:
         return None
     probes = PROBES.all()
     cur = PROXY.session
     cur_url = cur.src if cur else None
-    cands = [s for s in rows if s["url"] not in PROBES.probing and s["url"] != cur_url]
+    now = time.time()
+
+    def stale(st):
+        p = probes.get(st["url"])
+        ts = _ts((p or {}).get("tested_at") or "")
+        return (not SWEEP_SKIP) or (now - ts) >= SWEEP_SKIP
+
+    cands = [s for s in rows if s["url"] not in PROBES.probing
+             and s["url"] != cur_url and stale(s)]
     if not cands:
         return None
 
