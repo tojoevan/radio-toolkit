@@ -84,6 +84,21 @@ GET  /seg/<seq>                           -> 缓存的原始分片（TS / ADTS /
 
 脚本会同时上传 `radiotk.py`、`data/stations.json`、`proxy/ui.html` 到 `/opt/radio-proxy/`。
 
+如需让代理拉流走本机 HTTP 代理（如 mihomo/clash 的 7890），在目标主机加 systemd drop-in（不改仓库里的单元文件，部署也不会覆盖）：
+
+```bash
+mkdir -p /etc/systemd/system/radio-proxy.service.d
+cat > /etc/systemd/system/radio-proxy.service.d/proxy.conf <<'EOF'
+[Service]
+Environment=http_proxy=http://127.0.0.1:7890
+Environment=https_proxy=http://127.0.0.1:7890
+Environment=no_proxy=localhost,127.0.0.1,::1
+EOF
+systemctl daemon-reload && systemctl restart radio-proxy
+```
+
+代码用 `urllib`，会自动读取 `http_proxy`/`https_proxy`/`no_proxy`；`radiotk.py test` 同样遵守 shell 里的同名环境变量。
+
 ## 监控页面
 
 部署后浏览器直接打开代理地址（如 `http://192.168.1.7:18080/`）：
