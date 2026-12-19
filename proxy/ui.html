@@ -200,9 +200,10 @@ function renderRows() {
     var playing = ov.proxy && ov.proxy.active && ov.proxy.url === s.url;
     var title = p && p.tested_at ? ' title="检测于 ' + esc(p.tested_at) + '"' : '';
     var badge = probing ? '<span class="pill warn">检测中…</span>' : '<span class="pill ' + st.cls + '"' + title + '>' + st.label + '</span>';
+    var when = p && p.tested_at ? '<div class="mono" style="color:var(--muted);font-size:11px;margin-top:3px">' + esc(String(p.tested_at).replace('T', ' ').slice(0, 16)) + '</div>' : '';
     return '<tr>' +
       '<td><div class="name">' + esc(s.name) + '</div><div class="meta">' + esc(s.region || '') + (s.rate ? ' · ' + esc(s.rate) : '') + '</div></td>' +
-      '<td>' + badge + '</td>' +
+      '<td>' + badge + when + '</td>' +
       '<td class="mono">' + esc(d.kind) + '</td>' +
       '<td class="mono">' + esc(d.rate) + '</td>' +
       '<td class="mono">' + esc(d.lat) + '</td>' +
