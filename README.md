@@ -68,7 +68,7 @@ GET  /seg/<seq>                           -> 缓存的原始分片（TS / ADTS /
 
 `/play` 按 URL 路径识别：含 `.m3u8` 走 HLS 中继，否则走直连中继（直连会话拉流时若发现上游其实是 m3u8 清单会报错，由调用方回退直连）。
 
-环境变量：`RADIO_PROXY_PORT`（默认 18080）、`RADIO_PROXY_PUBLIC`（对外地址前缀，默认 `http://192.168.1.7:18080`）、`RADIO_PROXY_READY_TIMEOUT`（HLS 预缓冲超时秒，默认 8）、`RADIO_PROXY_DIRECT_READY_TIMEOUT`（直连流起播超时秒，含上游握手与预缓冲，默认 15）、`RADIO_PROXY_DIRECT_PREBUFFER`（直连流缓冲余量/起播延迟，默认 5 秒）、`RADIO_PROXY_DIRECT_MAX_BUFFER`（直连流缓冲上限，默认 10 秒）、`RADIO_PROXY_DIRECT_KBPS`（上游未给 `icy-br` 时的默认码率，默认 128）。
+环境变量：`RADIO_PROXY_PORT`（默认 18080）、`RADIO_PROXY_PUBLIC`（对外地址前缀，默认 `http://192.168.1.7:18080`）、`RADIO_PROXY_READY_TIMEOUT`（HLS 预缓冲超时秒，默认 8）、`RADIO_PROXY_DIRECT_READY_TIMEOUT`（直连流起播超时秒，含上游握手与预缓冲，默认 25）、`RADIO_PROXY_DIRECT_SOFT_READY`（慢源兜底：等满该秒数且缓冲≥2秒也可起播，默认 10）、`RADIO_PROXY_DIRECT_PREBUFFER`（直连流缓冲余量/起播延迟，默认 8 秒）、`RADIO_PROXY_DIRECT_MAX_BUFFER`（直连流缓冲上限，默认 60 秒）、`RADIO_PROXY_DIRECT_KBPS`（上游未给 `icy-br` 时的默认码率，默认 128）。
 
 要点：
 - HLS：master 自动取第一路；所有相对/协议相对地址统一用 `urljoin` 转绝对；拉清单/分片失败每 0.5s 重试，缓存保留最近 30 片，对外暴露最近 3 片；

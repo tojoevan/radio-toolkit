@@ -62,8 +62,8 @@ SWEEP_SKIP = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP", "86400"))  # 部分/
 SWEEP_SKIP_OK = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP_OK", "604800"))  # 正常 7 天内检测过的跳过
 SWEEP_DURING_PLAY = os.environ.get("RADIO_PROXY_SWEEP_DURING_PLAY", "1").lower() not in ("0", "false", "off", "no")
 SWEEP_MIN_BUFFER = float(os.environ.get("RADIO_PROXY_SWEEP_MIN_BUFFER", "5"))  # 播放缓冲低于此秒数时不巡检
-DIRECT_PREBUFFER = float(os.environ.get("RADIO_PROXY_DIRECT_PREBUFFER", "5"))   # 直连流缓冲余量秒数（也是起播延迟）
-DIRECT_MAX_BUFFER = float(os.environ.get("RADIO_PROXY_DIRECT_MAX_BUFFER", "10"))  # 直连流缓冲上限秒数
+DIRECT_PREBUFFER = float(os.environ.get("RADIO_PROXY_DIRECT_PREBUFFER", "8"))   # 直连流缓冲余量秒数（也是起播延迟）
+DIRECT_MAX_BUFFER = float(os.environ.get("RADIO_PROXY_DIRECT_MAX_BUFFER", "60"))  # 直连流缓冲上限秒数
 DIRECT_DEFAULT_KBPS = float(os.environ.get("RADIO_PROXY_DIRECT_KBPS", "128"))  # 上游没给码率时的默认码率
 SWEEP_STATE = {"last_at": None, "last_name": None, "last_status": None, "last_isolated": False}
 RADIOTK_FILE = next((p for p in (os.path.join(BASE_DIR, "radiotk.py"),
@@ -233,7 +233,8 @@ class Session:
         }
 
 
-DIRECT_READY_TIMEOUT = float(os.environ.get("RADIO_PROXY_DIRECT_READY_TIMEOUT", "15"))  # 直连流起播超时（含上游握手与预缓冲）
+DIRECT_READY_TIMEOUT = float(os.environ.get("RADIO_PROXY_DIRECT_READY_TIMEOUT", "25"))  # 直连流起播超时（含上游握手与预缓冲）
+DIRECT_SOFT_READY = float(os.environ.get("RADIO_PROXY_DIRECT_SOFT_READY", "10"))  # 慢源兜底：等满该秒数且缓冲≥2s 也可起播
 def _ext_for(ctype):
     ct = ctype or ""
     if "aac" in ct:
@@ -307,7 +308,9 @@ class DirectSession:
                         if self.stop_ev.is_set():
                             break
                         self.buf.extend(chunk)
-                        if len(self.buf) >= self.prebuf_bytes:
+                        if len(self.buf) >= self.prebuf_bytes or (
+                            time.time() - self.started >= DIRECT_SOFT_READY and len(self.buf) >= 2 * self.rate
+                        ):
                             self.ready.set()
                         self.cond.notify_all()
             except Exception as e:
@@ -319,7 +322,7 @@ class DirectSession:
                         resp.close()
                     except Exception:
                         pass
-            self.stop_ev.wait(1.0)
+            self.stop_ev.wait(1.0 if self.ready.is_set() else 0.3)
 
     def stream(self, write):
         """按标称码率把缓冲匀速写给客户端；写失败/会话停止即返回。"""
@@ -332,6 +335,14 @@ class DirectSession:
                         self.cond.wait(1.0)
                     if self.stop_ev.is_set():
                         return
+                    # 缓冲见底时先攒一点再发，把细碎断流合并成一次短停顿
+                    if 0 < len(self.buf) < int(1.5 * self.rate):
+                        deadline = time.time() + 4.0
+                        while (len(self.buf) < int(3 * self.rate) and not self.stop_ev.is_set()
+                               and time.time() < deadline):
+                            self.cond.wait(0.3)
+                        if self.stop_ev.is_set():
+                            return
                     n = min(4096, len(self.buf))
                     chunk = bytes(self.buf[:n])
                     del self.buf[:n]
