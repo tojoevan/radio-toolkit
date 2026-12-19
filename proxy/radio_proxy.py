@@ -403,6 +403,11 @@ class RadioProxy:
         if not isinstance(url, str) or not url.startswith(("http://", "https://")):
             return {"ok": False, "error": "url 必须是 http(s) 地址"}
         name = str(name or "").strip()[:80]
+        if not name:
+            for st in load_stations():
+                if isinstance(st, dict) and st.get("url") == url:
+                    name = str(st.get("name") or "").strip()[:80]
+                    break
         with self.op_lock:
             old = self.session
             self.session = None
