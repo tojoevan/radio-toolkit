@@ -1,0 +1,15 @@
+[Unit]
+Description=Radio Toolkit HLS stream proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/radio-proxy/radio_proxy.py
+Environment=RADIO_PROXY_PORT=18080
+Environment=RADIO_PROXY_PUBLIC=http://192.168.1.7:18080
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
