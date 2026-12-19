@@ -67,6 +67,7 @@ tr:last-child td { border-bottom: 0; }
 .ops button + button { margin-left: 4px; }
 #msg { font-size: 12px; color: var(--muted); }
 #msg.bad { color: var(--bad); }
+.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
 
 /* 移动端：表格每行转为卡片，隐藏表头，操作按钮铺满 */
 @media (max-width: 640px) {
@@ -95,6 +96,8 @@ tr:last-child td { border-bottom: 0; }
   td.err:empty { display: none; }
   td.ops { display: flex; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
   .ops button { flex: 1; padding: 8px 10px; font-size: 13px; }
+  .pager { gap: 8px; }
+  .pager button { padding: 8px 14px; font-size: 13px; }
   .ops button + button { margin-left: 0; }
   tbody td[colspan] { display: block; }
 }
@@ -136,7 +139,7 @@ tr:last-child td { border-bottom: 0; }
         <button data-tab="bad">异常</button>
         <button data-tab="none">未检测</button>
       </div>
-      <button id="batchBtn" class="primary">检测当前列表（最多 20）</button>
+      <button id="batchBtn" class="primary">检测本页（最多 20 台）</button>
     </div>
     <div class="table-wrap">
       <table>
@@ -146,7 +149,11 @@ tr:last-child td { border-bottom: 0; }
         <tbody id="rows"><tr><td colspan="7" class="hint">加载中…</td></tr></tbody>
       </table>
     </div>
-    <div id="moreWrap" style="display:none;margin-top:10px;text-align:center"><button id="moreBtn"></button></div>
+    <div id="pager" class="pager" style="display:none">
+      <button id="prevBtn" disabled>上一页</button>
+      <span id="pageInfo" class="hint"></span>
+      <button id="nextBtn">下一页</button>
+    </div>
     <div class="hint" style="margin-top:8px">
       <span id="sweepHint"></span>检测在 OECT 本机直连源站执行（不经代理），每次约 6 秒；「播放」让代理起一个会话，设备/播放器再拉 <span class="mono">/live.m3u8</span>。
     </div>
@@ -154,7 +161,8 @@ tr:last-child td { border-bottom: 0; }
 </div>
 
 <script>
-var S = { ov: null, tab: 'all', q: '', busy: {}, limit: 50, rowKeys: '', rowHtml: [] };
+var PAGE_SIZE = 20;
+var S = { ov: null, tab: 'all', q: '', busy: {}, page: 1, rowKeys: '', rowHtml: [] };
 
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
@@ -232,14 +240,24 @@ function filtered() {
   });
 }
 
+function pageRows() {
+  var rows = filtered();
+  var pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  var p = Math.min(Math.max(1, S.page), pages);
+  return rows.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+}
+
 function renderRows() {
   var ov = S.ov; if (!ov) return;
   var all = ov.stations, cnt = { ok: 0, warn: 0, bad: 0, none: 0 };
   all.forEach(function (s) { cnt[statusOf(s.probe).key]++; });
   $('stationSummary').textContent = '共 ' + all.length + ' 台 · 正常 ' + cnt.ok + ' · 部分 ' + cnt.warn + ' · 异常 ' + cnt.bad + ' · 未检测 ' + cnt.none;
   var rows = filtered();
+  var pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  if (S.page > pages) S.page = pages;
+  if (S.page < 1) S.page = 1;
   var tb = $('rows');
-  var shown = rows.slice(0, S.limit);
+  var shown = rows.slice((S.page - 1) * PAGE_SIZE, S.page * PAGE_SIZE);
   var rowHtml = function (s) {
     var p = s.probe, st = statusOf(p), d = detail(p);
     var probing = s.probing || S.busy[s.url];
@@ -273,12 +291,14 @@ function renderRows() {
       if (htmls[i] !== S.rowHtml[i]) { tb.children[i].outerHTML = htmls[i]; S.rowHtml[i] = htmls[i]; }
     }
   }
-  var more = $('moreWrap');
-  if (rows.length > S.limit) {
-    more.style.display = '';
-    $('moreBtn').textContent = '显示更多（已显示 ' + shown.length + ' / ' + rows.length + '）';
+  var pager = $('pager');
+  if (pages > 1) {
+    pager.style.display = '';
+    $('pageInfo').textContent = '第 ' + S.page + ' / ' + pages + ' 页（共 ' + rows.length + ' 台）';
+    $('prevBtn').disabled = S.page <= 1;
+    $('nextBtn').disabled = S.page >= pages;
   } else {
-    more.style.display = 'none';
+    pager.style.display = 'none';
   }
 }
 
@@ -325,7 +345,7 @@ async function probeOne(url, name) {
 }
 
 async function probeBatch() {
-  var rows = filtered().slice(0, 20);
+  var rows = pageRows();
   if (!rows.length) return;
   var urls = rows.map(function (s) { return s.url; });
   var names = {}; rows.forEach(function (s) { names[s.url] = s.name; S.busy[s.url] = true; });
@@ -337,7 +357,7 @@ async function probeBatch() {
     say('批量检测完成：' + list.length + ' 台，正常 ' + ok + '，其余 ' + (list.length - ok), ok < list.length);
   } catch (e) { say('批量检测失败: ' + e.message, true); }
   rows.forEach(function (s) { delete S.busy[s.url]; });
-  btn.disabled = false; btn.textContent = '检测当前列表（最多 20）';
+  btn.disabled = false; btn.textContent = '检测本页（最多 20 台）';
   await refresh();
 }
 
@@ -359,6 +379,21 @@ async function stopPlay() {
   await refresh();
 }
 
+function goPage(d) {
+  var rows = filtered();
+  var pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  var p = Math.min(Math.max(1, S.page + d), pages);
+  if (p === S.page) return;
+  S.page = p;
+  renderRows();
+  var wrap = document.querySelector('.table-wrap');
+  if (wrap && window.innerWidth > 640) wrap.scrollTop = 0;
+  if (window.innerWidth <= 640) {
+    var sec = $('rows').closest('section');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: 'start' });
+  }
+}
+
 $('rows').addEventListener('click', function (ev) {
   var b = ev.target.closest('button[data-act]'); if (!b || b.disabled) return;
   var act = b.getAttribute('data-act');
@@ -372,12 +407,13 @@ $('refreshBtn').addEventListener('click', refresh);
 $('tabs').addEventListener('click', function (ev) {
   var b = ev.target.closest('button[data-tab]'); if (!b) return;
   S.tab = b.getAttribute('data-tab');
-  S.limit = 50;
+  S.page = 1;
   [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); });
   renderRows();
 });
-$('q').addEventListener('input', function (ev) { S.q = ev.target.value; S.limit = 50; renderRows(); });
-$('moreBtn').addEventListener('click', function () { S.limit += 100; renderRows(); });
+$('q').addEventListener('input', function (ev) { S.q = ev.target.value; S.page = 1; renderRows(); });
+$('prevBtn').addEventListener('click', function () { goPage(-1); });
+$('nextBtn').addEventListener('click', function () { goPage(1); });
 
 refresh();
 setInterval(function () { if (!document.hidden) refresh(); }, 3000);
