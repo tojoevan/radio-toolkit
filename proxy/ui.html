@@ -230,9 +230,10 @@ async function refresh() {
 function renderSweep(ov) {
   var sw = ov.sweep || {};
   if (!sw.enabled) { $('sweepHint').textContent = '后台自动检测已关闭。'; return; }
-  if (sw.paused) { $('sweepHint').textContent = '播放中，后台巡检已暂停（停止后自动继续）。'; return; }
+  if (sw.paused) { $('sweepHint').textContent = '播放缓冲不足，后台巡检暂缓（缓冲恢复后自动继续）。'; return; }
   var label = ({ ok: '正常', warn: '部分', fail: '异常' })[sw.last_status] || sw.last_status || '';
   var t = '后台每 ' + sw.interval + ' 秒自动检测一台（跳过 ' + Math.round((sw.skip_seconds || 86400) / 3600) + ' 小时内检测过的）';
+  if (sw.playing) t += '，播放中以独立低优先级进程检测';
   if (sw.last_name) t += '（最近：' + sw.last_name + ' → ' + label + '）';
   $('sweepHint').textContent = t + '。';
 }

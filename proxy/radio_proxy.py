@@ -23,8 +23,11 @@ import logging
 import math
 import os
 import re
+import shutil
 import ssl
+import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.parse
@@ -56,7 +59,12 @@ PROBE_SECONDS = float(os.environ.get("RADIO_PROXY_PROBE_SECONDS", "6"))
 SWEEP_ENABLED = os.environ.get("RADIO_PROXY_SWEEP", "1").lower() not in ("0", "false", "off", "no")
 SWEEP_INTERVAL = float(os.environ.get("RADIO_PROXY_SWEEP_INTERVAL", "10"))
 SWEEP_SKIP = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP", "86400"))  # 1 天内检测过的跳过
-SWEEP_STATE = {"last_at": None, "last_name": None, "last_status": None}
+SWEEP_DURING_PLAY = os.environ.get("RADIO_PROXY_SWEEP_DURING_PLAY", "1").lower() not in ("0", "false", "off", "no")
+SWEEP_MIN_BUFFER = float(os.environ.get("RADIO_PROXY_SWEEP_MIN_BUFFER", "5"))  # 播放缓冲低于此秒数时不巡检
+SWEEP_STATE = {"last_at": None, "last_name": None, "last_status": None, "last_isolated": False}
+RADIOTK_FILE = next((p for p in (os.path.join(BASE_DIR, "radiotk.py"),
+                                 os.path.join(BASE_DIR, "..", "radiotk.py"))
+                     if os.path.exists(p)), os.path.join(BASE_DIR, "radiotk.py"))
 
 MAX_SEG_BYTES = 4 * 1024 * 1024
 MAX_PLAYLIST_BYTES = 512 * 1024
@@ -332,7 +340,34 @@ def load_stations():
     return _stations_cache["rows"]
 
 
-def do_probe(url, name="", seconds=None):
+def _probe_isolated(url, name, sec):
+    """在独立子进程里以最低优先级跑 radiotk.probe，不占用代理进程的 GIL/CPU。"""
+    fd, out = tempfile.mkstemp(prefix="rtk_", suffix=".json")
+    os.close(fd)
+    cmd = [sys.executable, RADIOTK_FILE, "test", url, "-s", str(int(sec)), "-w", "1", "-o", out]
+    for tool, args in (("ionice", ["-c", "3", "-n", "7"]), ("nice", ["-n", "19"])):
+        path = shutil.which(tool)
+        if path:
+            cmd = [path] + args + cmd
+    try:
+        subprocess.run(cmd, timeout=sec + 25, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                       check=False)
+        with open(out, "r", encoding="utf-8") as f:
+            rows = json.load(f)
+        if isinstance(rows, list) and rows:
+            return rows[0]
+        return None
+    except Exception as e:
+        log.warning("独立进程检测失败 %s: %s", url, e)
+        return None
+    finally:
+        try:
+            os.unlink(out)
+        except OSError:
+            pass
+
+
+def do_probe(url, name="", seconds=None, isolated=False):
     """用 radiotk.probe 在本机（无代理）实测一个源，并记录结果。"""
     try:
         sec = float(seconds) if seconds else PROBE_SECONDS
@@ -340,19 +375,26 @@ def do_probe(url, name="", seconds=None):
         sec = PROBE_SECONDS
     sec = max(2.0, min(sec, 30.0))
     PROBES.probing.add(url)
+    res = None
     try:
-        if BASE_DIR not in sys.path:
-            sys.path.insert(0, BASE_DIR)
-        import radiotk
-        res = radiotk.probe(name or url, url, sec)
+        if isolated:
+            res = _probe_isolated(url, name, sec)
+        if not res and not isolated:
+            if BASE_DIR not in sys.path:
+                sys.path.insert(0, BASE_DIR)
+            import radiotk
+            res = radiotk.probe(name or url, url, sec)
     except Exception as e:
-        res = {
-            "name": name or url, "url": url, "status": "fail", "kind": "?",
-            "error": "%s: %s" % (type(e).__name__, str(e)[:80]),
-            "tested_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        }
+        res = None
+        log.warning("检测异常 %s: %s", url, e)
     finally:
         PROBES.probing.discard(url)
+    if not res:
+        res = {
+            "name": name or url, "url": url, "status": "fail", "kind": "?",
+            "error": "独立进程检测超时或失败",
+            "tested_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        }
     res["name"] = name or res.get("name") or url
     res["url"] = url
     res["source"] = "host"
@@ -379,8 +421,21 @@ def build_overview():
         "stations_count": len(rows),
         "stations": rows,
         "sweep": dict(SWEEP_STATE, enabled=SWEEP_ENABLED, interval=SWEEP_INTERVAL,
-                      skip_seconds=SWEEP_SKIP, paused=PROXY.session is not None),
+                      skip_seconds=SWEEP_SKIP, during_play=SWEEP_DURING_PLAY,
+                      min_buffer=SWEEP_MIN_BUFFER, playing=PROXY.session is not None,
+                      paused=PROXY.session is not None and not _can_sweep()),
     }
+
+
+def _can_sweep():
+    """播放中是否允许巡检：允许时改用独立低优先级子进程，且缓冲充足。"""
+    cur = PROXY.session
+    if cur is None:
+        return True
+    if not SWEEP_DURING_PLAY:
+        return False
+    st = cur.status()
+    return bool(st.get("upstream_ok") and (st.get("buffered_sec") or 0) >= SWEEP_MIN_BUFFER)
 
 
 def _ts(val):
@@ -422,17 +477,19 @@ def sweep_loop():
     while True:
         t0 = time.time()
         try:
-            if PROXY.session is not None:
-                # 正在代理播放：跳过本轮，避免与播放抢上游/带宽；停止后自动继续
+            if not _can_sweep():
+                # 播放缓冲不足或关闭了播放期巡检：跳过本轮
                 pass
             else:
                 st = _pick_next_station()
                 if st:
-                    res = do_probe(st["url"], st.get("name") or "")
+                    isolated = PROXY.session is not None
+                    res = do_probe(st["url"], st.get("name") or "", isolated=isolated)
                     SWEEP_STATE.update(
                         last_at=res.get("tested_at"),
                         last_name=st.get("name"),
                         last_status=res.get("status"),
+                        last_isolated=isolated,
                     )
         except Exception as e:
             log.warning("后台巡检异常: %s", e)
