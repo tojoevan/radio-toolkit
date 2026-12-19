@@ -17,6 +17,7 @@
 - 单会话模型：新 /play 自动顶掉旧会话。
 """
 
+import concurrent.futures
 import json
 import logging
 import math
@@ -34,6 +35,24 @@ PORT = int(os.environ.get("RADIO_PROXY_PORT", "18080"))
 BASE = os.environ.get("RADIO_PROXY_PUBLIC", "http://192.168.1.7:18080").rstrip("/")
 READY_TIMEOUT = float(os.environ.get("RADIO_PROXY_READY_TIMEOUT", "8"))
 USER_AGENT = "Mozilla/5.0 (Linux; radio-toolkit-proxy)"
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def _first_existing(*paths):
+    for p in paths:
+        if os.path.exists(p):
+            return p
+    return paths[0]
+
+
+STATIONS_FILE = os.environ.get("RADIO_PROXY_STATIONS") or _first_existing(
+    os.path.join(BASE_DIR, "stations.json"),
+    os.path.join(BASE_DIR, "..", "data", "stations.json"),
+)
+PROBES_FILE = os.environ.get("RADIO_PROXY_PROBES", os.path.join(BASE_DIR, "probes.json"))
+UI_FILE = os.path.join(BASE_DIR, "ui.html")
+PROBE_SECONDS = float(os.environ.get("RADIO_PROXY_PROBE_SECONDS", "6"))
 
 MAX_SEG_BYTES = 4 * 1024 * 1024
 MAX_PLAYLIST_BYTES = 512 * 1024
@@ -245,6 +264,119 @@ class RadioProxy:
 PROXY = RadioProxy()
 
 
+# ---------------------------------------------------------------- 检测（供页面）
+
+class ProbeStore:
+    """把每个电台的最近一次检测结果落盘，重启后仍可查看。"""
+
+    def __init__(self, path):
+        self.path = path
+        self.lock = threading.Lock()
+        self.probing = set()
+        self.data = {}
+        self._load()
+
+    def _load(self):
+        try:
+            with open(self.path, "r", encoding="utf-8") as f:
+                d = json.load(f)
+            if isinstance(d, dict):
+                self.data = d
+        except Exception:
+            self.data = {}
+
+    def _save(self):
+        try:
+            tmp = self.path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self.data, f, ensure_ascii=False)
+            os.replace(tmp, self.path)
+        except Exception as e:
+            log.warning("保存检测结果失败: %s", e)
+
+    def get(self, url):
+        with self.lock:
+            return self.data.get(url)
+
+    def set(self, url, res):
+        with self.lock:
+            self.data[url] = res
+            self._save()
+
+    def all(self):
+        with self.lock:
+            return dict(self.data)
+
+
+PROBES = ProbeStore(PROBES_FILE)
+_stations_cache = {"mtime": None, "rows": []}
+
+
+def load_stations():
+    try:
+        m = os.path.getmtime(STATIONS_FILE)
+    except OSError:
+        return []
+    if _stations_cache["mtime"] != m:
+        try:
+            with open(STATIONS_FILE, "r", encoding="utf-8") as f:
+                rows = json.load(f)
+            _stations_cache["rows"] = rows if isinstance(rows, list) else []
+            _stations_cache["mtime"] = m
+        except Exception as e:
+            log.warning("读取电台清单失败: %s", e)
+    return _stations_cache["rows"]
+
+
+def do_probe(url, name="", seconds=None):
+    """用 radiotk.probe 在本机（无代理）实测一个源，并记录结果。"""
+    try:
+        sec = float(seconds) if seconds else PROBE_SECONDS
+    except Exception:
+        sec = PROBE_SECONDS
+    sec = max(2.0, min(sec, 30.0))
+    PROBES.probing.add(url)
+    try:
+        if BASE_DIR not in sys.path:
+            sys.path.insert(0, BASE_DIR)
+        import radiotk
+        res = radiotk.probe(name or url, url, sec)
+    except Exception as e:
+        res = {
+            "name": name or url, "url": url, "status": "fail", "kind": "?",
+            "error": "%s: %s" % (type(e).__name__, str(e)[:80]),
+            "tested_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        }
+    finally:
+        PROBES.probing.discard(url)
+    res["name"] = name or res.get("name") or url
+    res["url"] = url
+    res["source"] = "host"
+    PROBES.set(url, res)
+    return res
+
+
+def build_overview():
+    probes = PROBES.all()
+    rows = []
+    for st in load_stations():
+        if not isinstance(st, dict) or not st.get("url"):
+            continue
+        row = dict(st)
+        row["probe"] = probes.get(st["url"])
+        row["probing"] = st["url"] in PROBES.probing
+        rows.append(row)
+    return {
+        "now": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "port": PORT,
+        "base": BASE,
+        "proxy": PROXY.status(),
+        "probing": sorted(PROBES.probing),
+        "stations_count": len(rows),
+        "stations": rows,
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -292,6 +424,18 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/health":
             self._json(200, {"ok": True})
             return
+        if path in ("/", "/ui", "/ui/"):
+            try:
+                with open(UI_FILE, "rb") as f:
+                    html = f.read()
+            except OSError:
+                self._json(404, {"ok": False, "error": "ui.html 未部署"})
+                return
+            self._send(200, html, "text/html; charset=utf-8")
+            return
+        if path == "/api/overview":
+            self._json(200, build_overview())
+            return
         self._json(404, {"ok": False, "error": "not found"})
 
     def do_POST(self):
@@ -311,6 +455,26 @@ class Handler(BaseHTTPRequestHandler):
             stopped = PROXY.stop()
             log.info("停止会话 active=%s", stopped)
             self._json(200, {"ok": True, "stopped": stopped})
+            return
+        if path == "/probe":
+            urls = body.get("urls") if isinstance(body, dict) else None
+            if isinstance(urls, list):
+                names = body.get("names") if isinstance(body.get("names"), dict) else {}
+                targets = [u for u in urls if isinstance(u, str) and u.startswith(("http://", "https://"))][:32]
+                if not targets:
+                    self._json(400, {"ok": False, "error": "urls 为空或非法"})
+                    return
+                seconds = body.get("seconds")
+                with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(targets))) as ex:
+                    results = list(ex.map(lambda u: do_probe(u, str(names.get(u, "")), seconds), targets))
+                self._json(200, {"ok": True, "results": results})
+                return
+            url = body.get("url", "") if isinstance(body, dict) else ""
+            if not isinstance(url, str) or not url.startswith(("http://", "https://")):
+                self._json(400, {"ok": False, "error": "url 必须是 http(s) 地址"})
+                return
+            res = do_probe(url, str(body.get("name", "")), body.get("seconds"))
+            self._json(200, res)
             return
         self._json(404, {"ok": False, "error": "not found"})
 

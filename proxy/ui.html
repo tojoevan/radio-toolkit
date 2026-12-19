@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>radio-toolkit · 电台代理监控</title>
+<style>
+:root {
+  --bg: #f5f6f8; --card: #fff; --text: #1c1f23; --muted: #6b7280; --line: #e5e7eb;
+  --ok: #15803d; --ok-bg: #dcfce7; --warn: #b45309; --warn-bg: #fef3c7;
+  --bad: #b91c1c; --bad-bg: #fee2e2; --none-bg: #f3f4f6; --accent: #2563eb;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111315; --card: #1a1d21; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f36;
+    --ok: #4ade80; --ok-bg: #14361f; --warn: #fbbf24; --warn-bg: #3a2c0b;
+    --bad: #f87171; --bad-bg: #3d1717; --none-bg: #252a30; --accent: #60a5fa;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 40px; }
+header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+header h1 { font-size: 17px; margin: 0; }
+header .sub { color: var(--muted); font-size: 12px; }
+header .spacer { flex: 1; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.card-head h2 { font-size: 15px; margin: 0; }
+.card-head .spacer { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--none-bg); color: var(--muted); white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { border-color: var(--accent); color: var(--accent); }
+.kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 18px; }
+.kv div { min-width: 0; }
+.kv label { display: block; color: var(--muted); font-size: 11px; }
+.kv span { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+.err { color: var(--bad); font-size: 12px; font-family: var(--mono); word-break: break-all; }
+.hint { color: var(--muted); font-size: 12px; }
+.toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.toolbar input[type=search] { flex: 1; min-width: 180px; font: inherit; padding: 5px 10px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.tabs button { border: 0; border-radius: 0; padding: 5px 10px; background: transparent; }
+.tabs button + button { border-left: 1px solid var(--line); }
+.tabs button.on { background: var(--accent); color: #fff; }
+.table-wrap { max-height: 60vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { position: sticky; top: 0; background: var(--card); text-align: left; font-weight: 600; color: var(--muted);
+  padding: 7px 8px; border-bottom: 1px solid var(--line); z-index: 1; white-space: nowrap; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.name { font-weight: 500; }
+.meta { color: var(--muted); font-size: 11px; word-break: break-all; }
+.mono { font-family: var(--mono); font-size: 11.5px; }
+.ops { white-space: nowrap; }
+.ops button + button { margin-left: 4px; }
+#msg { font-size: 12px; color: var(--muted); }
+#msg.bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>radio-toolkit</h1>
+    <span class="sub">电台流代理 · 监控面板</span>
+    <span class="spacer"></span>
+    <span id="msg"></span>
+    <span id="now" class="sub"></span>
+    <button id="refreshBtn">刷新</button>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>代理会话</h2>
+      <span id="proxyPill" class="pill">加载中…</span>
+      <span class="spacer"></span>
+      <button id="stopBtn">停止播放</button>
+    </div>
+    <div id="proxyInfo" class="kv"></div>
+    <div id="proxyErr" class="err" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>电台检测</h2>
+      <span id="stationSummary" class="hint"></span>
+    </div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="搜索名称 / 地区 / 类型 / URL">
+      <div class="tabs" id="tabs">
+        <button data-tab="all" class="on">全部</button>
+        <button data-tab="ok">正常</button>
+        <button data-tab="bad">异常</button>
+        <button data-tab="none">未检测</button>
+      </div>
+      <button id="batchBtn" class="primary">检测当前列表（最多 20）</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>电台</th><th>检测</th><th>类型</th><th>码率 / 分片</th><th>延迟</th><th>错误</th><th></th></tr>
+        </thead>
+        <tbody id="rows"><tr><td colspan="7" class="hint">加载中…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="hint" style="margin-top:8px">
+      检测在 OECT 本机直连源站执行（不经代理），每次约 6 秒；「播放」让代理起一个会话，设备/播放器再拉 <span class="mono">/live.m3u8</span>。
+    </div>
+  </section>
+</div>
+
+<script>
+var S = { ov: null, tab: 'all', q: '', busy: {} };
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+function say(t, bad) { var m = $('msg'); m.textContent = t || ''; m.className = bad ? 'bad' : ''; if (t) setTimeout(function () { if (m.textContent === t) m.textContent = ''; }, 5000); }
+
+function statusOf(p) {
+  if (!p) return { key: 'none', label: '未检测', cls: '' };
+  if (p.status === 'ok') return { key: 'ok', label: '正常', cls: 'ok' };
+  if (p.status === 'warn') return { key: 'warn', label: '部分', cls: 'warn' };
+  return { key: 'bad', label: '异常', cls: 'bad' };
+}
+function isBad(p) { return p && p.status !== 'ok' && p.status !== 'warn'; }
+
+function renderProxy(ov) {
+  var p = ov.proxy || {};
+  var pill = $('proxyPill');
+  if (!p.active) { pill.textContent = '空闲'; pill.className = 'pill'; }
+  else if (p.upstream_ok) { pill.textContent = '运行中'; pill.className = 'pill ok'; }
+  else { pill.textContent = '上游异常'; pill.className = 'pill bad'; }
+  $('stopBtn').disabled = !p.active;
+  if (!p.active) {
+    $('proxyInfo').innerHTML = '<div><label>对外入口</label><span>' + esc(ov.base) + '/live.m3u8</span></div>' +
+      '<div><label>监听端口</label><span>' + esc(ov.port) + '</span></div>' +
+      '<div><label>状态</label><span>当前没有播放会话</span></div>';
+    $('proxyErr').textContent = '';
+    return;
+  }
+  var items = [
+    ['当前源', p.url],
+    ['上游清单', p.upstream_playlist],
+    ['上游状态', p.upstream_ok ? '正常' : '异常'],
+    ['已缓冲分片', p.segments_cached + ' 片 / 对外窗口 3 片'],
+    ['缓冲时长', p.buffered_sec + ' 秒'],
+    ['运行时长', p.uptime_sec + ' 秒'],
+    ['对外入口', ov.base + '/live.m3u8']
+  ];
+  $('proxyInfo').innerHTML = items.map(function (kv) {
+    return '<div><label>' + esc(kv[0]) + '</label><span>' + esc(kv[1]) + '</span></div>';
+  }).join('');
+  $('proxyErr').textContent = p.last_error ? '最近错误：' + p.last_error : '';
+}
+
+function detail(p) {
+  if (!p) return { kind: '—', rate: '—', lat: '—', err: '' };
+  var kind = p.kind || '—';
+  var rate = '';
+  if (p.kbps != null) rate = p.kbps + ' kbps';
+  else if (p.ok_segments != null) rate = p.ok_segments + ' 片' + (p.seg_kb ? ' · ' + p.seg_kb + 'KB' : '') + (p.fail_segments ? ' · 失败 ' + p.fail_segments : '');
+  var lat = p.latency_ms != null ? p.latency_ms + ' ms' : '—';
+  return { kind: kind, rate: rate || '—', lat: lat, err: p.error || '' };
+}
+
+function filtered() {
+  var ov = S.ov; if (!ov) return [];
+  var q = S.q.trim().toLowerCase();
+  return ov.stations.filter(function (s) {
+    var p = s.probe, st = statusOf(p).key;
+    if (S.tab === 'ok' && st !== 'ok') return false;
+    if (S.tab === 'bad' && st !== 'bad') return false;
+    if (S.tab === 'none' && st !== 'none') return false;
+    if (!q) return true;
+    return [s.name, s.region, s.rate, s.url, p && p.kind].join(' ').toLowerCase().indexOf(q) >= 0;
+  });
+}
+
+function renderRows() {
+  var ov = S.ov; if (!ov) return;
+  var all = ov.stations, cnt = { ok: 0, warn: 0, bad: 0, none: 0 };
+  all.forEach(function (s) { cnt[statusOf(s.probe).key]++; });
+  $('stationSummary').textContent = '共 ' + all.length + ' 台 · 正常 ' + cnt.ok + ' · 部分 ' + cnt.warn + ' · 异常 ' + cnt.bad + ' · 未检测 ' + cnt.none;
+  var rows = filtered();
+  var tb = $('rows');
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="7" class="hint" style="padding:14px">没有匹配的电台</td></tr>'; return; }
+  tb.innerHTML = rows.map(function (s) {
+    var p = s.probe, st = statusOf(p), d = detail(p);
+    var probing = s.probing || S.busy[s.url];
+    var playing = ov.proxy && ov.proxy.active && ov.proxy.url === s.url;
+    var title = p && p.tested_at ? ' title="检测于 ' + esc(p.tested_at) + '"' : '';
+    var badge = probing ? '<span class="pill warn">检测中…</span>' : '<span class="pill ' + st.cls + '"' + title + '>' + st.label + '</span>';
+    return '<tr>' +
+      '<td><div class="name">' + esc(s.name) + '</div><div class="meta">' + esc(s.region || '') + (s.rate ? ' · ' + esc(s.rate) : '') + '</div></td>' +
+      '<td>' + badge + '</td>' +
+      '<td class="mono">' + esc(d.kind) + '</td>' +
+      '<td class="mono">' + esc(d.rate) + '</td>' +
+      '<td class="mono">' + esc(d.lat) + '</td>' +
+      '<td class="err">' + esc(d.err) + '</td>' +
+      '<td class="ops"><button data-act="probe" data-url="' + esc(s.url) + '" data-name="' + esc(s.name) + '"' + (probing ? ' disabled' : '') + '>检测</button>' +
+      (playing
+        ? '<button data-act="stop" class="primary">停止</button>'
+        : '<button data-act="play" data-url="' + esc(s.url) + '" data-name="' + esc(s.name) + '">播放</button>') +
+      '</td></tr>';
+  }).join('');
+}
+
+async function refresh() {
+  try {
+    var r = await fetch('/api/overview', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    S.ov = await r.json();
+    $('now').textContent = '更新于 ' + (S.ov.now || '').slice(11);
+    renderProxy(S.ov); renderRows();
+  } catch (e) {
+    say('刷新失败: ' + e.message, true);
+  }
+}
+
+function post(path, body) {
+  return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+    .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'HTTP ' + r.status }; }); });
+}
+
+async function probeOne(url, name) {
+  S.busy[url] = true; renderRows();
+  try {
+    var res = await post('/probe', { url: url, name: name });
+    if (res && S.ov) {
+      var s = S.ov.stations.find(function (x) { return x.url === url; });
+      if (s) s.probe = res;
+    }
+    say('检测完成: ' + name + ' → ' + statusOf(res).label, isBad(res));
+  } catch (e) { say('检测失败: ' + e.message, true); }
+  delete S.busy[url];
+  await refresh();
+}
+
+async function probeBatch() {
+  var rows = filtered().slice(0, 20);
+  if (!rows.length) return;
+  var urls = rows.map(function (s) { return s.url; });
+  var names = {}; rows.forEach(function (s) { names[s.url] = s.name; S.busy[s.url] = true; });
+  var btn = $('batchBtn'); btn.disabled = true; btn.textContent = '检测中（' + urls.length + ' 台）…'; renderRows();
+  try {
+    var res = await post('/probe', { urls: urls, names: names });
+    var list = (res && res.results) || [];
+    var ok = list.filter(function (x) { return x.status === 'ok'; }).length;
+    say('批量检测完成：' + list.length + ' 台，正常 ' + ok + '，其余 ' + (list.length - ok), ok < list.length);
+  } catch (e) { say('批量检测失败: ' + e.message, true); }
+  rows.forEach(function (s) { delete S.busy[s.url]; });
+  btn.disabled = false; btn.textContent = '检测当前列表（最多 20）';
+  await refresh();
+}
+
+async function playUrl(url, name) {
+  say('正在起播 ' + name + ' …');
+  try {
+    var res = await post('/play', { url: url });
+    if (res.ok) say('已起播: ' + name + '（缓冲 ' + res.startup_ms + ' ms）');
+    else say('起播失败: ' + (res.error || '未知错误'), true);
+  } catch (e) { say('起播失败: ' + e.message, true); }
+  await refresh();
+}
+
+async function stopPlay() {
+  try { await post('/stop', {}); say('已停止播放'); } catch (e) { say('停止失败: ' + e.message, true); }
+  await refresh();
+}
+
+$('rows').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button[data-act]'); if (!b || b.disabled) return;
+  var act = b.getAttribute('data-act');
+  if (act === 'probe') probeOne(b.getAttribute('data-url'), b.getAttribute('data-name'));
+  else if (act === 'play') playUrl(b.getAttribute('data-url'), b.getAttribute('data-name'));
+  else if (act === 'stop') stopPlay();
+});
+$('stopBtn').addEventListener('click', stopPlay);
+$('batchBtn').addEventListener('click', probeBatch);
+$('refreshBtn').addEventListener('click', refresh);
+$('tabs').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button[data-tab]'); if (!b) return;
+  S.tab = b.getAttribute('data-tab');
+  [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); });
+  renderRows();
+});
+$('q').addEventListener('input', function (ev) { S.q = ev.target.value; renderRows(); });
+
+refresh();
+setInterval(function () { if (!document.hidden) refresh(); }, 3000);
+</script>
+</body>
+</html>

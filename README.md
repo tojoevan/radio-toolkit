@@ -6,10 +6,12 @@
 |---|---|
 | `radiotk.py` | **全球电台收集与测试**：按标签/国家/名称从 [radio-browser.info](https://www.radio-browser.info/) 收集候选，并发探测可达性、流类型与稳定性，导出 JSON / M3U |
 | `proxy/radio_proxy.py` | **HLS 流中继**：给只认绝对地址、容易停流的播放器提供本地 `live.m3u8` 入口；改写协议相对地址、预缓冲、断流重试 |
+| `proxy/ui.html` | **监控页面**：浏览器打开代理地址即可看当前代理会话与电台检测结果，可单台/批量检测、点播/停止 |
 
 ```
 radiotk.py            命令行：collect / test
 proxy/radio_proxy.py  HLS 代理服务（HTTP，无依赖）
+proxy/ui.html         监控页面（代理同端口 /）
 proxy/radio-proxy.service  systemd 单元
 proxy/deploy.sh       scp + systemctl 一键部署
 data/stations.json    173 台已实测可解码电台（示例数据集，源自智伴面板）
@@ -76,6 +78,26 @@ GET  /seg/<seq>                   -> 缓存的原始分片（TS / ADTS / ID3 原
 ```bash
 ./proxy/deploy.sh root@192.168.1.7 18080 http://192.168.1.7:18080
 ```
+
+脚本会同时上传 `radiotk.py`、`data/stations.json`、`proxy/ui.html` 到 `/opt/radio-proxy/`。
+
+## 监控页面
+
+部署后浏览器直接打开代理地址（如 `http://192.168.1.7:18080/`）：
+
+- **代理会话**：当前源、上游清单、上游是否正常、已缓冲分片/秒数、运行时长、最近错误，可一键停止；
+- **电台检测**：列出 `stations.json` 全部电台，按 正常 / 部分 / 异常 / 未检测 筛选与搜索；每行可 **检测**（在代理主机本机直连源站实测，约 6 秒）或 **播放**（让代理起会话）；
+- 检测结果落盘到 `/opt/radio-proxy/probes.json`，重启后保留；页面每 3 秒自动刷新。
+
+相关接口：
+
+```text
+GET  /               监控页面（ui.html）
+GET  /api/overview   代理状态 + 电台清单（含各自最近检测结果）
+POST /probe          {"url","name","seconds"} 检测单台；{"urls":[...],"names":{url:name}} 批量（最多 32，并发 6）
+```
+
+环境变量补充：`RADIO_PROXY_STATIONS`（电台清单路径）、`RADIO_PROXY_PROBES`（结果文件路径）、`RADIO_PROXY_PROBE_SECONDS`（单次检测秒数，默认 6）。
 
 ## 数据与合规
 
