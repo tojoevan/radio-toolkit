@@ -233,15 +233,7 @@ class Session:
         }
 
 
-def _sniff_stream(url, timeout=5.0):
-    """打开上游读响应头，返回 (content_type, icy-br)。不读正文。"""
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
-        ct = (r.headers.get("Content-Type") or "").strip().lower()
-        br = r.headers.get("icy-br") or r.headers.get("ice-bitrate") or ""
-    return ct, br
-
-
+DIRECT_READY_TIMEOUT = float(os.environ.get("RADIO_PROXY_DIRECT_READY_TIMEOUT", "15"))  # 直连流起播超时（含上游握手与预缓冲）
 def _ext_for(ctype):
     ct = ctype or ""
     if "aac" in ct:
@@ -256,15 +248,11 @@ class DirectSession:
 
     kind = "direct"
 
-    def __init__(self, url, ctype="", kbps=""):
+    def __init__(self, url):
         self.src = url
-        self.ctype = ctype or "audio/mpeg"
-        self.ext = _ext_for(self.ctype)
-        try:
-            rate_kbps = float(kbps)
-        except (TypeError, ValueError):
-            rate_kbps = 0.0
-        self.kbps = rate_kbps if rate_kbps > 0 else DIRECT_DEFAULT_KBPS
+        self.ctype = "audio/mpeg"
+        self.ext = "mp3"
+        self.kbps = DIRECT_DEFAULT_KBPS
         self.rate = self.kbps * 1000.0 / 8.0          # 字节/秒
         self.prebuf_bytes = int(DIRECT_PREBUFFER * self.rate)
         self.max_bytes = int(DIRECT_MAX_BUFFER * self.rate)
@@ -278,12 +266,34 @@ class DirectSession:
         self.started = time.time()
         self.thread = threading.Thread(target=self._run, daemon=True)
 
+    def _apply_meta(self, ct, br):
+        """按上游响应头校正内容类型 / 码率（仅在起播前、缓冲为空时调用）。"""
+        if ct:
+            if "mpegurl" in ct:
+                raise ValueError("上游返回 m3u8 清单，需走 HLS 中继")
+            if ct.startswith("audio/") or "ogg" in ct or "octet-stream" in ct:
+                self.ctype = ct
+                self.ext = _ext_for(ct)
+        if br:
+            try:
+                kb = float(br)
+            except (TypeError, ValueError):
+                kb = 0.0
+            if kb > 0:
+                self.kbps = kb
+                self.rate = kb * 1000.0 / 8.0
+                self.prebuf_bytes = int(DIRECT_PREBUFFER * self.rate)
+                self.max_bytes = int(DIRECT_MAX_BUFFER * self.rate)
+
     def _run(self):
         while not self.stop_ev.is_set():
             resp = None
             try:
                 req = urllib.request.Request(self.src, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
                 resp = urllib.request.urlopen(req, timeout=6.0, context=SSL_CTX)
+                if not self.ready.is_set() and not self.buf:
+                    self._apply_meta((resp.headers.get("Content-Type") or "").strip().lower(),
+                                     resp.headers.get("icy-br") or resp.headers.get("ice-bitrate") or "")
                 self.upstream_ok = True
                 self.last_error = ""
                 read = getattr(resp, "read1", resp.read)
@@ -390,22 +400,11 @@ class RadioProxy:
         if ".m3u8" in path:
             s = Session(url)
         else:
-            try:
-                ctype, kbps = _sniff_stream(url, timeout=5.0)
-            except Exception as e:
-                err = ("%s: %s" % (type(e).__name__, e))[:200]
-                log.warning("直连探测失败 %s: %s", url, err)
-                return {"ok": False, "error": err}
-            if "mpegurl" in ctype:
-                s = Session(url)
-            elif ctype.startswith(("text/", "application/json")):
-                return {"ok": False, "error": "上游不是音频流（Content-Type: %s）" % ctype}
-            else:
-                s = DirectSession(url, ctype, kbps)
+            s = DirectSession(url)
         with self.op_lock:
             self.session = s
         s.thread.start()
-        ok = s.ready.wait(timeout=READY_TIMEOUT)
+        ok = s.ready.wait(timeout=READY_TIMEOUT if s.kind == "hls" else DIRECT_READY_TIMEOUT)
         if not ok:
             err = s.last_error or "预缓冲超时"
             self.stop()
