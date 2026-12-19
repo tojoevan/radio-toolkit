@@ -4,16 +4,16 @@
 电台流代理（可部署在局域网任意小主机，如 192.168.1.7:18080）
 
 给只认绝对地址 / 容易停流的 HLS 播放器提供一个稳定的本地入口：
-  POST /play   {"url": "上游 m3u8"}  -> 起会话、拉清单改写成绝对地址、预缓冲分片
+  POST /play   {"url": "上游 m3u8 或直连流"}  -> 起会话（自动识别 HLS / 直连流）
   POST /stop                         -> 停会话
   GET  /status                       -> 当前会话状态（就绪/缓冲/上游错误）
-  GET  /live.m3u8                    -> 由本地缓存分片生成的直播清单
+  GET  /live.m3u8                    -> 由本地缓存分片生成的直播清单（HLS 会话）
   GET  /seg/<seq>                    -> 缓存分片（TS / AAC 原样透传）
 
 设计要点：
-- 只做 m3u8（master 自动选第一路）；分片原样转发，不解码不转码。
-- 把协议相对地址（//host/...）与相对路径统一改写成绝对 http(s) 地址。
-- 拉清单/拉分片失败时持续重试，不会像设备内置播放器那样停流空等。
+- HLS（m3u8）：master 自动选第一路；分片原样转发，不解码不转码；改写协议相对地址为绝对地址；失败持续重试。
+- 直连流（MP3/AAC/OGG）：后台持续读上游进内存缓冲，/live.<ext> 按标称码率匀速吐给播放器，
+  用 4–10 秒余量吸收上游抖动；上游断流自动重连；不解码不转码。
 - 单会话模型：新 /play 自动顶掉旧会话。
 """
 
@@ -62,6 +62,9 @@ SWEEP_SKIP = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP", "86400"))  # 部分/
 SWEEP_SKIP_OK = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP_OK", "604800"))  # 正常 7 天内检测过的跳过
 SWEEP_DURING_PLAY = os.environ.get("RADIO_PROXY_SWEEP_DURING_PLAY", "1").lower() not in ("0", "false", "off", "no")
 SWEEP_MIN_BUFFER = float(os.environ.get("RADIO_PROXY_SWEEP_MIN_BUFFER", "5"))  # 播放缓冲低于此秒数时不巡检
+DIRECT_PREBUFFER = float(os.environ.get("RADIO_PROXY_DIRECT_PREBUFFER", "5"))   # 直连流缓冲余量秒数（也是起播延迟）
+DIRECT_MAX_BUFFER = float(os.environ.get("RADIO_PROXY_DIRECT_MAX_BUFFER", "10"))  # 直连流缓冲上限秒数
+DIRECT_DEFAULT_KBPS = float(os.environ.get("RADIO_PROXY_DIRECT_KBPS", "128"))  # 上游没给码率时的默认码率
 SWEEP_STATE = {"last_at": None, "last_name": None, "last_status": None, "last_isolated": False}
 RADIOTK_FILE = next((p for p in (os.path.join(BASE_DIR, "radiotk.py"),
                                  os.path.join(BASE_DIR, "..", "radiotk.py"))
@@ -116,6 +119,8 @@ def parse_m3u8(text, base_url):
 
 
 class Session:
+    kind = "hls"
+
     def __init__(self, url):
         self.src = url
         self.playlist_url = url
@@ -215,12 +220,135 @@ class Session:
             n = len(self.cache)
         return {
             "active": True,
+            "kind": "hls",
             "url": self.src,
             "upstream_playlist": self.playlist_url,
+            "entry": "/live.m3u8",
             "ready": self.ready.is_set(),
             "upstream_ok": self.upstream_ok,
             "segments_cached": n,
             "buffered_sec": round(buffered, 1),
+            "last_error": self.last_error,
+            "uptime_sec": round(time.time() - self.started, 1),
+        }
+
+
+def _sniff_stream(url, timeout=5.0):
+    """打开上游读响应头，返回 (content_type, icy-br)。不读正文。"""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+        ct = (r.headers.get("Content-Type") or "").strip().lower()
+        br = r.headers.get("icy-br") or r.headers.get("ice-bitrate") or ""
+    return ct, br
+
+
+def _ext_for(ctype):
+    ct = ctype or ""
+    if "aac" in ct:
+        return "aac"
+    if "ogg" in ct or "opus" in ct:
+        return "ogg"
+    return "mp3"
+
+
+class DirectSession:
+    """直连流（MP3/AAC/OGG）中继：后台把上游读进内存缓冲，客户端按码率匀速取走。"""
+
+    kind = "direct"
+
+    def __init__(self, url, ctype="", kbps=""):
+        self.src = url
+        self.ctype = ctype or "audio/mpeg"
+        self.ext = _ext_for(self.ctype)
+        try:
+            rate_kbps = float(kbps)
+        except (TypeError, ValueError):
+            rate_kbps = 0.0
+        self.kbps = rate_kbps if rate_kbps > 0 else DIRECT_DEFAULT_KBPS
+        self.rate = self.kbps * 1000.0 / 8.0          # 字节/秒
+        self.prebuf_bytes = int(DIRECT_PREBUFFER * self.rate)
+        self.max_bytes = int(DIRECT_MAX_BUFFER * self.rate)
+        self.stop_ev = threading.Event()
+        self.cond = threading.Condition()
+        self.client_lock = threading.Lock()
+        self.buf = bytearray()
+        self.ready = threading.Event()
+        self.upstream_ok = False
+        self.last_error = ""
+        self.started = time.time()
+        self.thread = threading.Thread(target=self._run, daemon=True)
+
+    def _run(self):
+        while not self.stop_ev.is_set():
+            resp = None
+            try:
+                req = urllib.request.Request(self.src, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+                resp = urllib.request.urlopen(req, timeout=6.0, context=SSL_CTX)
+                self.upstream_ok = True
+                self.last_error = ""
+                read = getattr(resp, "read1", resp.read)
+                while not self.stop_ev.is_set():
+                    chunk = read(4096)
+                    if not chunk:
+                        raise EOFError("上游关闭连接")
+                    with self.cond:
+                        while len(self.buf) >= self.max_bytes and not self.stop_ev.is_set():
+                            self.cond.wait(0.5)
+                        if self.stop_ev.is_set():
+                            break
+                        self.buf.extend(chunk)
+                        if len(self.buf) >= self.prebuf_bytes:
+                            self.ready.set()
+                        self.cond.notify_all()
+            except Exception as e:
+                self.upstream_ok = False
+                self.last_error = ("%s: %s" % (type(e).__name__, e))[:200]
+            finally:
+                if resp is not None:
+                    try:
+                        resp.close()
+                    except Exception:
+                        pass
+            self.stop_ev.wait(1.0)
+
+    def stream(self, write):
+        """按标称码率把缓冲匀速写给客户端；写失败/会话停止即返回。"""
+        with self.client_lock:
+            pace_start = time.time()
+            sent = 0
+            while not self.stop_ev.is_set():
+                with self.cond:
+                    while not self.buf and not self.stop_ev.is_set():
+                        self.cond.wait(1.0)
+                    if self.stop_ev.is_set():
+                        return
+                    n = min(4096, len(self.buf))
+                    chunk = bytes(self.buf[:n])
+                    del self.buf[:n]
+                    self.cond.notify_all()
+                write(chunk)
+                sent += len(chunk)
+                delay = sent / self.rate - (time.time() - pace_start)
+                if delay > 0.05:
+                    time.sleep(min(delay, 1.0))
+                elif delay < -0.5:
+                    # 上游停顿后恢复：重置节拍基准，避免一次性追赶式突发送光缓冲
+                    pace_start = time.time() - sent / self.rate
+
+    def status(self):
+        with self.cond:
+            buf_len = len(self.buf)
+        return {
+            "active": True,
+            "kind": "direct",
+            "url": self.src,
+            "upstream_playlist": self.src,
+            "content_type": self.ctype,
+            "kbps": round(self.kbps),
+            "entry": "/live." + self.ext,
+            "ready": self.ready.is_set(),
+            "upstream_ok": self.upstream_ok,
+            "buffered_sec": round(buf_len / self.rate, 1),
             "last_error": self.last_error,
             "uptime_sec": round(time.time() - self.started, 1),
         }
@@ -231,15 +359,24 @@ class RadioProxy:
         self.session = None
         self.op_lock = threading.Lock()
 
+    def _drop(self, s):
+        if not s:
+            return
+        s.stop_ev.set()
+        cond = getattr(s, "cond", None)
+        if cond is not None:
+            with cond:
+                cond.notify_all()
+        s.thread.join(timeout=2.0)
+
     def stop(self):
         with self.op_lock:
             s = self.session
             self.session = None
-            if s:
-                s.stop_ev.set()
-                s.thread.join(timeout=2.0)
-                return True
-            return False
+        if s:
+            self._drop(s)
+            return True
+        return False
 
     def play(self, url):
         if not isinstance(url, str) or not url.startswith(("http://", "https://")):
@@ -248,9 +385,23 @@ class RadioProxy:
             old = self.session
             self.session = None
         if old:
-            old.stop_ev.set()
-            old.thread.join(timeout=2.0)
-        s = Session(url)
+            self._drop(old)
+        path = urllib.parse.urlsplit(url).path.lower()
+        if ".m3u8" in path:
+            s = Session(url)
+        else:
+            try:
+                ctype, kbps = _sniff_stream(url, timeout=5.0)
+            except Exception as e:
+                err = ("%s: %s" % (type(e).__name__, e))[:200]
+                log.warning("直连探测失败 %s: %s", url, err)
+                return {"ok": False, "error": err}
+            if "mpegurl" in ctype:
+                s = Session(url)
+            elif ctype.startswith(("text/", "application/json")):
+                return {"ok": False, "error": "上游不是音频流（Content-Type: %s）" % ctype}
+            else:
+                s = DirectSession(url, ctype, kbps)
         with self.op_lock:
             self.session = s
         s.thread.start()
@@ -260,10 +411,12 @@ class RadioProxy:
             self.stop()
             log.warning("起播失败 %s: %s", url, err)
             return {"ok": False, "error": err}
-        log.info("起播 %s -> 预缓冲 %dms", url, int((time.time() - s.started) * 1000))
+        entry = "/live.m3u8" if s.kind == "hls" else "/live." + s.ext
+        log.info("起播(%s) %s -> 预缓冲 %dms", s.kind, url, int((time.time() - s.started) * 1000))
         return {
             "ok": True,
-            "playlist": BASE + "/live.m3u8",
+            "kind": s.kind,
+            "playlist": BASE + entry,
             "startup_ms": int((time.time() - s.started) * 1000),
         }
 
@@ -527,16 +680,33 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.urlsplit(self.path).path
         if path == "/live.m3u8":
             s = PROXY.session
-            text = s.playlist_text() if s else None
+            text = s.playlist_text() if s and getattr(s, "kind", "hls") == "hls" else None
             if not text:
                 self._json(503, {"ok": False, "error": "尚未缓冲到分片"})
                 return
             self._send(200, text, "application/vnd.apple.mpegurl")
             return
+        m = re.match(r"^/live\.(mp3|aac|ogg)$", path)
+        if m:
+            s = PROXY.session
+            if not s or getattr(s, "kind", "") != "direct":
+                self._json(503, {"ok": False, "error": "当前不是直连流会话"})
+                return
+            self.close_connection = True
+            self.send_response(200)
+            self.send_header("Content-Type", s.ctype or "audio/mpeg")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            try:
+                s.stream(self.wfile.write)
+            except Exception:
+                pass
+            return
         m = re.match(r"^/seg/(\d+)$", path)
         if m:
             s = PROXY.session
-            data = s.segment(int(m.group(1))) if s else None
+            data = s.segment(int(m.group(1))) if s and getattr(s, "kind", "hls") == "hls" else None
             if data is None:
                 self._json(404, {"ok": False, "error": "segment not found"})
                 return

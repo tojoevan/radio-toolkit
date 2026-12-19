@@ -5,7 +5,7 @@
 | 组件 | 作用 |
 |---|---|
 | `radiotk.py` | **全球电台收集与测试**：按标签/国家/名称从 [radio-browser.info](https://www.radio-browser.info/) 收集候选，并发探测可达性、流类型与稳定性，导出 JSON / M3U |
-| `proxy/radio_proxy.py` | **HLS 流中继**：给只认绝对地址、容易停流的播放器提供本地 `live.m3u8` 入口；改写协议相对地址、预缓冲、断流重试 |
+| `proxy/radio_proxy.py` | **电台流中继**：HLS 改写协议相对地址、预缓冲分片；直连流（MP3/AAC/OGG）在代理侧缓冲后按码率匀速输出；断流自动重试/重连 |
 | `proxy/ui.html` | **监控页面**：浏览器打开代理地址即可看当前代理会话与电台检测结果，可单台/批量检测、点播/停止 |
 
 ```
@@ -51,26 +51,29 @@ python3 --version   # 需要 3.8+
 
 > 注意：`status=ok` 只说明「流可拉取且格式识别正常」，不代表特定播放器能解码（如 fMP4、FLAC、HE-AAC 需自行确认）。
 
-## HLS 代理
+## 电台流代理（HLS + 直连流）
 
-面向「只播 http/https 绝对地址、不认 `//host` 协议相对分片、上游停顿就永久卡住」的老播放器。
+面向「只播 http/https 绝对地址、不认 `//host` 协议相对分片、上游停顿就永久卡住」的老播放器；对 MP3/AAC/OGG 直连流则提供**代理侧缓冲**，吸收上游抖动。
 
 接口（默认 `0.0.0.0:18080`）：
 
 ```text
-POST /play   {"url": "上游 m3u8"}  -> {"ok": true, "playlist": "http://<host>:18080/live.m3u8", "startup_ms": ...}
-POST /stop                        -> {"ok": true}
-GET  /status                      -> 当前会话状态
-GET  /live.m3u8                   -> 本地缓存分片生成的直播清单
-GET  /seg/<seq>                   -> 缓存的原始分片（TS / ADTS / ID3 原样透传）
+POST /play   {"url": "上游 m3u8 或直连流"} -> {"ok": true, "kind": "hls|direct", "playlist": "http://<host>:18080/live.m3u8 或 /live.mp3|aac|ogg", "startup_ms": ...}
+POST /stop                                -> {"ok": true}
+GET  /status                              -> 当前会话状态（含 kind / buffered_sec / last_error）
+GET  /live.m3u8                           -> 本地缓存分片生成的直播清单（HLS 会话）
+GET  /live.mp3|aac|ogg                    -> 直连流会话的匀速输出入口（Connection: close）
+GET  /seg/<seq>                           -> 缓存的原始分片（TS / ADTS / ID3 原样透传）
 ```
 
-环境变量：`RADIO_PROXY_PORT`（默认 18080）、`RADIO_PROXY_PUBLIC`（对外地址前缀，默认 `http://192.168.1.7:18080`）、`RADIO_PROXY_READY_TIMEOUT`（预缓冲超时秒，默认 8）。
+`/play` 自动识别类型：URL 路径含 `.m3u8` 或用 GET 响应头判定为 `mpegurl` 走 HLS 中继，否则走直连中继。
+
+环境变量：`RADIO_PROXY_PORT`（默认 18080）、`RADIO_PROXY_PUBLIC`（对外地址前缀，默认 `http://192.168.1.7:18080`）、`RADIO_PROXY_READY_TIMEOUT`（预缓冲超时秒，默认 8）、`RADIO_PROXY_DIRECT_PREBUFFER`（直连流缓冲余量/起播延迟，默认 5 秒）、`RADIO_PROXY_DIRECT_MAX_BUFFER`（直连流缓冲上限，默认 10 秒）、`RADIO_PROXY_DIRECT_KBPS`（上游未给 `icy-br` 时的默认码率，默认 128）。
 
 要点：
-- 只处理 m3u8（master 自动取第一路）；**不解码、不转码**，分片原样透传；
-- 所有相对/协议相对地址统一用 `urljoin` 转绝对；
-- 拉清单/分片失败每 0.5s 重试，缓存保留最近 30 片，对外暴露最近 3 片；
+- HLS：master 自动取第一路；所有相对/协议相对地址统一用 `urljoin` 转绝对；拉清单/分片失败每 0.5s 重试，缓存保留最近 30 片，对外暴露最近 3 片；
+- 直连流：后台线程持续读上游写入内存缓冲（上限 `MAX_BUFFER`），客户端连 `/live.<ext>` 后按标称码率（优先 `icy-br` 头）匀速取走；上游停顿由缓冲吸收，断流/超时 1 秒后自动重连；
+- **不解码、不转码**，字节原样透传；
 - 单会话：新的 `/play` 顶掉旧会话。
 
 部署到局域网小主机（需已配置 SSH 免密 + systemd）：
@@ -85,7 +88,7 @@ GET  /seg/<seq>                   -> 缓存的原始分片（TS / ADTS / ID3 原
 
 部署后浏览器直接打开代理地址（如 `http://192.168.1.7:18080/`）：
 
-- **代理会话**：当前源、上游清单、上游是否正常、已缓冲分片/秒数、运行时长、最近错误，可一键停止；
+- **代理会话**：会话类型（HLS 中继 / 直连中继）、当前源、上游是否正常、缓冲时长、运行时长、最近错误，可一键停止；
 - **电台检测**：列出 `stations.json` 全部电台，按 正常 / 部分 / 异常 / 未检测 筛选与搜索；每行可 **检测**（在代理主机本机直连源站实测，约 6 秒）或 **播放**（让代理起会话）；
 - 检测结果落盘到 `/opt/radio-proxy/probes.json`，重启后保留；页面每 3 秒自动刷新，仅内容变化的行才更新 DOM；列表每页 20 条，底部分页栏（上一页 / 第 x / y 页（共 n 台）/ 下一页 / 页码输入+跳转，越界自动收敛到首末页，回车即跳），切换筛选或搜索回到第 1 页；「检测本页」批量测当前页。
 - **后台巡检**：默认每 10 秒自动检测一台（挑最久没测过的；**正常电台 7 天内、部分/异常电台 1 天内检测过的自动跳过**），每次记录检测时间 `tested_at` 写入 `probes.json`；**播放期间巡检继续，但改为独立低优先级子进程（`nice 19` + `ionice -c 3`）执行，且仅在代理缓冲充足（默认 ≥5 秒）时运行，不再抢占代理进程 GIL/CPU**；`RADIO_PROXY_SWEEP_DURING_PLAY=0` 可恢复「播放时暂停」，`RADIO_PROXY_SWEEP_MIN_BUFFER` 调缓冲门槛；`RADIO_PROXY_SWEEP=0` 可关闭，`RADIO_PROXY_SWEEP_INTERVAL` 调间隔。

@@ -200,14 +200,23 @@ function renderProxy(ov) {
   else { pill.textContent = '上游异常'; pill.className = 'pill bad'; }
   $('stopBtn').disabled = !p.active;
   if (!p.active) {
-    $('proxyInfo').innerHTML = '<div><label>对外入口</label><span>' + esc(ov.base) + '/live.m3u8</span></div>' +
+    $('proxyInfo').innerHTML = '<div><label>对外入口（HLS）</label><span>' + esc(ov.base) + '/live.m3u8</span></div>' +
+      '<div><label>对外入口（直连）</label><span>' + esc(ov.base) + '/live.mp3</span></div>' +
       '<div><label>监听端口</label><span>' + esc(ov.port) + '</span></div>' +
       '<div><label>状态</label><span>当前没有播放会话</span></div>';
     $('proxyErr').textContent = '';
     return;
   }
-  var items = [
+  var items = p.kind === 'direct' ? [
     ['当前源', p.url],
+    ['会话类型', '直连中继（' + (p.content_type || 'audio/mpeg') + ' · ' + (p.kbps || '?') + ' kbps）'],
+    ['上游状态', p.upstream_ok ? '正常' : '异常'],
+    ['缓冲时长', p.buffered_sec + ' 秒'],
+    ['运行时长', p.uptime_sec + ' 秒'],
+    ['对外入口', ov.base + (p.entry || '/live.mp3')]
+  ] : [
+    ['当前源', p.url],
+    ['会话类型', 'HLS 中继'],
     ['上游清单', p.upstream_playlist],
     ['上游状态', p.upstream_ok ? '正常' : '异常'],
     ['已缓冲分片', p.segments_cached + ' 片 / 对外窗口 3 片'],
