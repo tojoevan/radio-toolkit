@@ -1,1213 +1,1304 @@
 [
- {
-  "id": "jinling",
-  "name": "金陵之声 FM99.7",
-  "url": "http://lzlive.vojs.cn/Hd2hIgM/92/live.m3u8?",
-  "region": "南京",
-  "rate": "官方直播"
- },
- {
-  "id": "geli",
-  "name": "蛤蜊讲故事",
-  "url": "http://rscdn.ajmide.com/r_2951/nglive_2951.m3u8",
-  "region": "儿童故事",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "cctv14",
-  "name": "CCTV-14 少儿频道伴音",
-  "url": "http://piccpndali.v.myalicdn.com/audio/cctv14_2.m3u8",
-  "region": "少儿",
-  "rate": "央视 · HLS"
- },
- {
-  "id": "jsstory",
-  "name": "江苏故事广播",
-  "url": "http://lzlive.vojs.cn/rWjyus9/92/live.m3u8?",
-  "region": "故事",
-  "rate": "江苏广播 · HLS"
- },
- {
-  "id": "gzteen",
-  "name": "广州青少年广播",
-  "url": "http://rscdn.ajmide.com/r_1090/nglive_1090.m3u8",
-  "region": "少儿",
-  "rate": "广州广播 · HLS"
- },
- {
-  "id": "masstory",
-  "name": "马鞍山生活故事广播",
-  "url": "http://rscdn.ajmide.com/r_139/nglive_139.m3u8",
-  "region": "故事",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "hebjj",
-  "name": "河北故事广播",
-  "url": "https://radio.pull.hebtv.com/live/hebjj.m3u8",
-  "region": "故事",
-  "rate": "河北广播 · HLS"
- },
- {
-  "id": "gzstory",
-  "name": "贵州故事广播",
-  "url": "http://satellitepull.cnr.cn/live/wx32gzgsgb/playlist.m3u8",
-  "region": "故事",
-  "rate": "央广 · HLS"
- },
- {
-  "id": "jsmusic",
-  "name": "江苏音乐广播 PlayFM 89.7",
-  "url": "http://lzlive.vojs.cn/jAmO6Ng/92/live.m3u8",
-  "region": "音乐",
-  "rate": "江苏广播 · HLS"
- },
- {
-  "id": "jsart",
-  "name": "江苏文艺广播",
-  "url": "http://lzlive.vojs.cn/pL6NkZo/92/live.m3u8",
-  "region": "文艺",
-  "rate": "江苏广播 · HLS"
- },
- {
-  "id": "tuili",
-  "name": "1分钟推理",
-  "url": "https://rscdn.ajmide.com/r_3183/nglive_3183.m3u8",
-  "region": "故事 · 推理",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "classic947",
-  "name": "947爱乐厅 · 中国现场",
-  "url": "https://rscdn.ajmide.com/r_3829/nglive_3829.m3u8",
-  "region": "古典音乐",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "zgzs",
-  "name": "中国之声",
-  "url": "https://ngcdn002.cnr.cn/live/zgzs/index.m3u8",
-  "region": "新闻",
-  "rate": "央广 · HLS"
- },
- {
-  "id": "history",
-  "name": "历史档案",
-  "url": "https://rscdn.ajmide.com/r_3179/nglive_3179.m3u8",
-  "region": "历史",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "readclassic",
-  "name": "主播读经典",
-  "url": "https://rscdn.ajmide.com/r_3169/nglive_3169.m3u8",
-  "region": "文学",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "haoxue",
-  "name": "好学电台",
-  "url": "https://rscdn.ajmide.com/r_3844/nglive_3844.m3u8",
-  "region": "知识",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "bach",
-  "name": "巴赫电台",
-  "url": "https://rscdn.ajmide.com/r_3146/nglive_3146.m3u8",
-  "region": "古典音乐",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "xj803",
-  "name": "刑警803",
-  "url": "https://rscdn.ajmide.com/r_3827/ng3827.m3u8",
-  "region": "广播剧 · 侦探",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "wenhua",
-  "name": "上海纪实 · 文化中国",
-  "url": "https://rscdn.ajmide.com/r_3171/nglive_3171.m3u8",
-  "region": "文化",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "gxart",
-  "name": "广西文艺广播 FM950",
-  "url": "https://stream.bbrtv.com:10443/hls/rCjJ4Y1MR/rCjJ4Y1MR_live.m3u8",
-  "region": "音乐 · 文艺",
-  "rate": "广西广播 · HLS"
- },
- {
-  "id": "yyzs",
-  "name": "音乐之声",
-  "url": "https://ngcdn001.cnr.cn/live/yyzs/index.m3u8",
-  "region": "音乐",
-  "rate": "央广 · HLS"
- },
- {
-  "id": "jjzs",
-  "name": "经济之声",
-  "url": "https://ngcdn001.cnr.cn/live/jjzs/index.m3u8",
-  "region": "财经",
-  "rate": "央广 · HLS"
- },
- {
-  "id": "jtgb",
-  "name": "中国交通广播",
-  "url": "https://ngcdn002.cnr.cn/live/gsgljtgb/index.m3u8",
-  "region": "交通",
-  "rate": "央广 · HLS"
- },
- {
-  "id": "hyhq",
-  "name": "中文环球广播",
-  "url": "http://sk.cri.cn/hyhq.m3u8",
-  "region": "国际",
-  "rate": "CRI · HLS"
- },
- {
-  "id": "nhzs",
-  "name": "南海之声",
-  "url": "http://sk.cri.cn/nhzs.m3u8",
-  "region": "资讯",
-  "rate": "CRI · HLS"
- },
- {
-  "id": "jsnews",
-  "name": "江苏新闻广播",
-  "url": "http://lzlive.vojs.cn/5Fo8mMX/92/live.m3u8",
-  "region": "新闻",
-  "rate": "江苏广播 · HLS"
- },
- {
-  "id": "jsclassic",
-  "name": "江苏经典流行音乐广播",
-  "url": "http://lzlive.vojs.cn/2wtSfrS/92/live.m3u8",
-  "region": "音乐",
-  "rate": "江苏广播 · HLS"
- },
- {
-  "id": "jstraffic",
-  "name": "江苏交通广播",
-  "url": "http://lzlive.vojs.cn/4TaHTeL/92/live.m3u8",
-  "region": "交通",
-  "rate": "江苏广播 · HLS"
- },
- {
-  "id": "jingju",
-  "name": "听 · 京剧",
-  "url": "https://rscdn.ajmide.com/r_3106/nglive_3106.m3u8",
-  "region": "戏曲",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "kunqu",
-  "name": "听 · 昆曲",
-  "url": "https://rscdn.ajmide.com/r_3115/nglive_3115.m3u8",
-  "region": "戏曲",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "huangmei",
-  "name": "听 · 黄梅戏",
-  "url": "https://rscdn.ajmide.com/r_3114/nglive_3114.m3u8",
-  "region": "戏曲",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "classic947eu",
-  "name": "947爱乐厅 · 欧洲现场",
-  "url": "https://rscdn.ajmide.com/r_3830/nglive_3830.m3u8",
-  "region": "古典音乐",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "milnews",
-  "name": "军事新闻",
-  "url": "https://rscdn.ajmide.com/r_3124/nglive_3124.m3u8",
-  "region": "军事",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "jlent",
-  "name": "吉林健康娱乐广播",
-  "url": "https://live-jlr.jlntv.cn/live/fm1019.m3u8",
-  "region": "娱乐 · 经典",
-  "rate": "吉林广播 · HLS"
- },
- {
-  "id": "gxzh",
-  "name": "广西综合广播",
-  "url": "https://stream.bbrtv.com:10443/hls/sIoyCf1Gg/sIoyCf1Gg_live.m3u8",
-  "region": "综合",
-  "rate": "广西广播 · HLS"
- },
- {
-  "id": "fs946",
-  "name": "佛山电台 · 真爱946",
-  "url": "https://radiopull.radiofoshan.com.cn/live/1400389414_BSID_42_audio.m3u8",
-  "region": "音乐 · 情感",
-  "rate": "佛山广播 · HLS"
- },
- {
-  "id": "ycnews",
-  "name": "宜昌新闻综合广播",
-  "url": "https://liveplay.ycrmt.cn/fm/xwt.m3u8",
-  "region": "综合",
-  "rate": "宜昌广电 · HLS"
- },
- {
-  "id": "njzh",
-  "name": "内江综合广播",
-  "url": "https://www.scnj.tv/hls_njtv/live/zhgb.m3u8",
-  "region": "综合",
-  "rate": "内江广播 · HLS"
- },
- {
-  "id": "ynmusic",
-  "name": "云南音乐广播",
-  "url": "https://gbw.ynradio.cn/radio/yygb.stream/playlist.m3u8",
-  "region": "音乐 · 文艺",
-  "rate": "云南广播 · HLS"
- },
- {
-  "id": "fs_zh",
-  "name": "佛山综合广播",
-  "url": "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_46_audio.m3u8",
-  "region": "综合",
-  "rate": "佛山广播 · HLS"
- },
- {
-  "id": "fs_nanhai",
-  "name": "佛山南海广播",
-  "url": "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_42_audio.m3u8",
-  "region": "综合",
-  "rate": "佛山广播 · HLS"
- },
- {
-  "id": "fs_shunde",
-  "name": "佛山顺德广播",
-  "url": "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_44_audio.m3u8",
-  "region": "综合",
-  "rate": "佛山广播 · HLS"
- },
- {
-  "id": "yn_traffic",
-  "name": "云南交通之声",
-  "url": "https://gbw.ynradio.cn/radio/jtgb.stream/playlist.m3u8",
-  "region": "交通",
-  "rate": "云南广播 · HLS"
- },
- {
-  "id": "yn_news",
-  "name": "云南新闻广播",
-  "url": "https://gbw.ynradio.cn/radio/xwgb.stream/playlist.m3u8",
-  "region": "新闻",
-  "rate": "云南广播 · HLS"
- },
- {
-  "id": "yn_nation",
-  "name": "云南民族广播",
-  "url": "https://gbw.ynradio.cn/radio/mzgb.stream/playlist.m3u8",
-  "region": "民族",
-  "rate": "云南广播 · HLS"
- },
- {
-  "id": "yn_econ",
-  "name": "云南经济广播",
-  "url": "https://gbw.ynradio.cn/radio/jjgb.stream/playlist.m3u8",
-  "region": "财经",
-  "rate": "云南广播 · HLS"
- },
- {
-  "id": "yn_intl",
-  "name": "云南国际广播",
-  "url": "https://gbw.ynradio.cn/radio/gjgb.stream/playlist.m3u8",
-  "region": "国际",
-  "rate": "云南广播 · HLS"
- },
- {
-  "id": "klmy_cn",
-  "name": "克拉玛依汉语综合广播",
-  "url": "https://live-news.kelamayi.com.cn/hls/k926/index.m3u8",
-  "region": "综合",
-  "rate": "克拉玛依广播 · HLS"
- },
- {
-  "id": "klmy_music",
-  "name": "克拉玛依音乐广播",
-  "url": "https://live-news.kelamayi.com.cn/hls/k971/index.m3u8",
-  "region": "音乐",
-  "rate": "克拉玛依广播 · HLS"
- },
- {
-  "id": "jl_traffic",
-  "name": "吉林交通广播",
-  "url": "https://live-jlr.jlntv.cn/live/fm1038.m3u8",
-  "region": "交通",
-  "rate": "吉林广播 · HLS"
- },
- {
-  "id": "jl_news",
-  "name": "吉林新闻综合广播",
-  "url": "https://live-jlr.jlntv.cn/live/am738.m3u8",
-  "region": "新闻",
-  "rate": "吉林广播 · HLS"
- },
- {
-  "id": "jl_travel",
-  "name": "吉林旅游广播",
-  "url": "https://live-jlr.jlntv.cn/live/fm1033.m3u8",
-  "region": "旅游",
-  "rate": "吉林广播 · HLS"
- },
- {
-  "id": "jl_music",
-  "name": "吉林音乐广播",
-  "url": "https://live-jlr.jlntv.cn/live/fm927.m3u8",
-  "region": "音乐",
-  "rate": "吉林广播 · HLS"
- },
- {
-  "id": "jl_golden",
-  "name": "吉林经济广播 · 老年频率",
-  "url": "https://live-jlr.jlntv.cn/live/fm953.m3u8",
-  "region": "财经 · 老年",
-  "rate": "吉林广播 · HLS"
- },
- {
-  "id": "jl_info",
-  "name": "吉林资讯广播",
-  "url": "https://live-jlr.jlntv.cn/live/fm1001.m3u8",
-  "region": "资讯",
-  "rate": "吉林广播 · HLS"
- },
- {
-  "id": "jl_country",
-  "name": "吉林乡村广播",
-  "url": "https://live-jlr.jlntv.cn/live/fm976.m3u8",
-  "region": "乡村",
-  "rate": "吉林广播 · HLS"
- },
- {
-  "id": "huju",
-  "name": "听 · 沪剧",
-  "url": "https://rscdn.ajmide.com/r_3103/nglive_3103.m3u8",
-  "region": "戏曲",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "leyou",
-  "name": "乐游广播",
-  "url": "https://rscdn.ajmide.com/r_3834/nglive_3834.m3u8",
-  "region": "文旅",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "taihai",
-  "name": "台海新闻",
-  "url": "https://rscdn.ajmide.com/r_3133/nglive_3133.m3u8",
-  "region": "新闻",
-  "rate": "阿基米德 · HLS"
- },
- {
-  "id": "gx_traffic",
-  "name": "广西交通广播",
-  "url": "https://stream.bbrtv.com:10443/hls/scGbVLJGR/scGbVLJGR_live.m3u8",
-  "region": "交通",
-  "rate": "广西广播 · HLS"
- },
- {
-  "id": "gx_econ",
-  "name": "广西经济广播",
-  "url": "https://stream.bbrtv.com:10443/hls/wrr24LJGR/wrr24LJGR_live.m3u8",
-  "region": "财经",
-  "rate": "广西广播 · HLS"
- },
- {
-  "id": "gx_edu",
-  "name": "广西教育广播",
-  "url": "https://stream.bbrtv.com:10443/hls/I7LJVL1Gg/I7LJVL1Gg_live.m3u8",
-  "region": "教育",
-  "rate": "广西广播 · HLS"
- },
- {
-  "id": "beibuwan",
-  "name": "北部湾之声",
-  "url": "https://stream.bbrtv.com:10443/hls/_6ax4Y1MR/_6ax4Y1MR_live.m3u8",
-  "region": "国际",
-  "rate": "广西广播 · HLS"
- },
- {
-  "id": "cri905",
-  "name": "环球资讯广播",
-  "url": "https://sk.cri.cn/905.m3u8",
-  "region": "国际",
-  "rate": "CRI · HLS"
- },
- {
-  "id": "cri_hxfh",
-  "name": "世界华声",
-  "url": "https://sk.cri.cn/hxfh.m3u8",
-  "region": "国际",
-  "rate": "CRI · HLS"
- },
- {
-  "id": "cri_am846",
-  "name": "China Plus",
-  "url": "https://sk.cri.cn/am846.m3u8",
-  "region": "英语",
-  "rate": "CRI · HLS"
- },
- {
-  "id": "yc_traffic",
-  "name": "宜昌交通广播",
-  "url": "https://liveplay.ycrmt.cn/fm/jtt.m3u8",
-  "region": "交通",
-  "rate": "宜昌广电 · HLS"
- },
- {
-  "id": "yc_music",
-  "name": "宜昌音乐生活广播",
-  "url": "https://liveplay.ycrmt.cn/fm/qct.m3u8",
-  "region": "音乐",
-  "rate": "宜昌广电 · HLS"
- },
- {
-  "id": "nd_news",
-  "name": "宁德综合广播",
-  "url": "https://live.0593tv.cn/live/grhg5jjxnev6.m3u8",
-  "region": "综合",
-  "rate": "宁德广电 · HLS"
- },
- {
-  "id": "nd_traffic",
-  "name": "宁德交通旅游广播",
-  "url": "https://live.0593tv.cn/live/1x71vlpybkk5.m3u8",
-  "region": "交通",
-  "rate": "宁德广电 · HLS"
- },
- {
-  "id": "xm_news",
-  "name": "厦门综合广播",
-  "url": "https://rscdn.ajmide.com/r_1274/nglive_1274.m3u8",
-  "region": "综合",
-  "rate": "厦门广播 · HLS"
- },
- {
-  "id": "xm_music",
-  "name": "厦门音乐广播",
-  "url": "https://rscdn.ajmide.com/r_1275/nglive_1275.m3u8",
-  "region": "音乐",
-  "rate": "厦门广播 · HLS"
- },
- {
-  "id": "xm_traffic",
-  "name": "厦门交通旅游广播",
-  "url": "https://rscdn.ajmide.com/r_1152/nglive_1152.m3u8",
-  "region": "交通",
-  "rate": "厦门广播 · HLS"
- },
- {
-  "id": "nc_news",
-  "name": "南昌综合广播",
-  "url": "https://rscdn.ajmide.com/r_1277/nglive_1277.m3u8",
-  "region": "综合",
-  "rate": "南昌广播 · HLS"
- },
- {
-  "id": "ls_news",
-  "name": "丽水综合广播",
-  "url": "https://rscdn.ajmide.com/r_2868/nglive_2868.m3u8",
-  "region": "综合",
-  "rate": "丽水广播 · HLS"
- },
- {
-  "id": "ls_traffic",
-  "name": "丽水交通音乐广播",
-  "url": "https://rscdn.ajmide.com/r_2869/nglive_2869.m3u8",
-  "region": "交通 · 音乐",
-  "rate": "丽水广播 · HLS"
- },
- {
-  "id": "sz_traffic",
-  "name": "宿州交通广播",
-  "url": "https://rscdn.ajmide.com/r_2525/nglive_2525.m3u8",
-  "region": "交通",
-  "rate": "宿州广播 · HLS"
- },
- {
-  "id": "hf_travel",
-  "name": "合肥文旅广播",
-  "url": "https://rscdn.ajmide.com/r_175/nglive_175.m3u8",
-  "region": "文旅",
-  "rate": "合肥广播 · HLS"
- },
- {
-  "id": "sd_traffic",
-  "name": "山东交通广播",
-  "url": "http://audiolive302.iqilu.com/sdradioJiaotong/sdradio05/playlist.m3u8",
-  "region": "交通",
-  "rate": "山东广播 · HLS"
- },
- {
-  "id": "sd_music",
-  "name": "山东音乐广播",
-  "url": "http://audiolive302.iqilu.com/sdradioYinyue/sdradio07/playlist.m3u8",
-  "region": "音乐",
-  "rate": "山东广播 · HLS"
- },
- {
-  "id": "bj_art",
-  "name": "北京文艺广播",
-  "url": "https://brtv-radiolive.rbc.cn/alive/fm876.m3u8",
-  "region": "文艺",
-  "rate": "北京广播 · HLS"
- },
- {
-  "id": "bj_news",
-  "name": "北京新闻广播",
-  "url": "https://brtv-radiolive.rbc.cn/alive/fm945.m3u8",
-  "region": "新闻",
-  "rate": "北京广播 · HLS"
- },
- {
-  "id": "bj_music",
-  "name": "北京音乐广播",
-  "url": "https://brtv-radiolive.rbc.cn/alive/fm974.m3u8",
-  "region": "音乐",
-  "rate": "北京广播 · HLS"
- },
- {
-  "id": "bj_traffic",
-  "name": "北京交通广播",
-  "url": "https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8",
-  "region": "交通",
-  "rate": "北京广播 · HLS"
- },
- {
-  "id": "hifi_radio",
-  "name": "天籁之音 · Hi-Fi Radio",
-  "url": "https://play-radio-stream3.hndt.com/now/JxkyN5mR/chunklist.m3u8",
-  "region": "高保真音乐",
-  "rate": "河南网络电台 · HLS"
- },
- {
-  "id": "hndt_guofeng",
-  "name": "天籁之音 · 国风",
-  "url": "https://play-radio-stream3.hndt.com/now/UzPxbRaT/chunklist.m3u8",
-  "region": "国风",
-  "rate": "河南网络电台 · HLS"
- },
- {
-  "id": "hndt_classic",
-  "name": "天籁之音 · 经典正流行",
-  "url": "https://play-radio-stream3.hndt.com/now/WUBA5hW2/chunklist.m3u8",
-  "region": "流行经典",
-  "rate": "河南网络电台 · HLS"
- },
- {
-  "id": "hndt_80",
-  "name": "80后音悦台",
-  "url": "https://play-radio-stream3.hndt.com/now/SFZeH2cb/chunklist.m3u8",
-  "region": "怀旧音乐",
-  "rate": "河南网络电台 · HLS"
- },
- {
-  "id": "sh_traffic",
-  "name": "上海交通广播 FM105.7",
-  "url": "https://ls-hw.qtfm.cn/live/266.m3u8",
-  "region": "交通",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "sh_opera",
-  "name": "上海戏剧曲艺广播",
-  "url": "https://ls-hw.qtfm.cn/live/269.m3u8",
-  "region": "戏曲",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "sh_finance",
-  "name": "上海第一财经广播 FM90.9",
-  "url": "https://ls-hw.qtfm.cn/live/276.m3u8",
-  "region": "财经",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "sh_golden",
-  "name": "上海经典金曲广播 FM103.7",
-  "url": "https://ls-hw.qtfm.cn/live/273.m3u8",
-  "region": "金曲",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "sh_classic",
-  "name": "上海经典音乐广播 FM94.7",
-  "url": "https://ls-hw.qtfm.cn/live/267.m3u8",
-  "region": "古典音乐",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "sh_news",
-  "name": "上海新闻广播",
-  "url": "https://ls-hw.qtfm.cn/live/270.m3u8",
-  "region": "新闻",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "sh_pop101",
-  "name": "上海动感101 FM101.7",
-  "url": "https://ls-hw.qtfm.cn/live/274.m3u8",
-  "region": "音乐 · 流行",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "sh_yrd",
-  "name": "上海长三角之声 FM89.9",
-  "url": "https://ls-hw.qtfm.cn/live/275.m3u8",
-  "region": "综合",
-  "rate": "上海广播 · HLS"
- },
- {
-  "id": "zj_music",
-  "name": "浙江音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/4521.m3u8",
-  "region": "音乐",
-  "rate": "浙江广播 · HLS"
- },
- {
-  "id": "zj_econ",
-  "name": "浙江经济广播",
-  "url": "https://ls-hw.qtfm.cn/live/4519.m3u8",
-  "region": "财经",
-  "rate": "浙江广播 · HLS"
- },
- {
-  "id": "zj_lady",
-  "name": "浙江女主播电台",
-  "url": "https://ls-hw.qtfm.cn/live/4524.m3u8",
-  "region": "时尚",
-  "rate": "浙江广播 · HLS"
- },
- {
-  "id": "nb_news",
-  "name": "宁波综合广播",
-  "url": "https://ls-hw.qtfm.cn/live/1138.m3u8",
-  "region": "综合",
-  "rate": "宁波广播 · HLS"
- },
- {
-  "id": "nb_music",
-  "name": "宁波音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/1142.m3u8",
-  "region": "音乐",
-  "rate": "宁波广播 · HLS"
- },
- {
-  "id": "nb_traffic",
-  "name": "宁波交通广播",
-  "url": "https://ls-hw.qtfm.cn/live/1140.m3u8",
-  "region": "交通",
-  "rate": "宁波广播 · HLS"
- },
- {
-  "id": "jx_traffic",
-  "name": "嘉兴交通经济广播 FM92.2",
-  "url": "https://ls-hw.qtfm.cn/live/1135.m3u8",
-  "region": "交通 · 财经",
-  "rate": "嘉兴广播 · HLS"
- },
- {
-  "id": "gd_traffic",
-  "name": "广东交通之声",
-  "url": "https://ls-hw.qtfm.cn/live/1262.m3u8",
-  "region": "交通",
-  "rate": "广东广播 · HLS"
- },
- {
-  "id": "gd_city",
-  "name": "广东城市之声",
-  "url": "https://ls-hw.qtfm.cn/live/469.m3u8",
-  "region": "城市生活",
-  "rate": "广东广播 · HLS"
- },
- {
-  "id": "gd_news",
-  "name": "广东新闻广播",
-  "url": "https://ls-hw.qtfm.cn/live/1254.m3u8",
-  "region": "新闻",
-  "rate": "广东广播 · HLS"
- },
- {
-  "id": "gd_music",
-  "name": "广东音乐之声",
-  "url": "https://ls-hw.qtfm.cn/live/1260.m3u8",
-  "region": "音乐",
-  "rate": "广东广播 · HLS"
- },
- {
-  "id": "gd_stock",
-  "name": "广东股市广播",
-  "url": "https://ls-hw.qtfm.cn/live/4847.m3u8",
-  "region": "财经",
-  "rate": "广东广播 · HLS"
- },
- {
-  "id": "gd_sports",
-  "name": "广东文体广播",
-  "url": "https://ls-hw.qtfm.cn/live/471.m3u8",
-  "region": "体育 · 文娱",
-  "rate": "广东广播 · HLS"
- },
- {
-  "id": "gd_pearl",
-  "name": "广东珠江经济台",
-  "url": "https://ls-hw.qtfm.cn/live/1259.m3u8",
-  "region": "财经",
-  "rate": "广东广播 · HLS"
- },
- {
-  "id": "sc_city",
-  "name": "四川城市之音",
-  "url": "https://ls-hw.qtfm.cn/live/1111.m3u8",
-  "region": "城市生活",
-  "rate": "四川广播 · HLS"
- },
- {
-  "id": "sc_music",
-  "name": "四川音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/1110.m3u8",
-  "region": "音乐",
-  "rate": "四川广播 · HLS"
- },
- {
-  "id": "sc_traffic",
-  "name": "四川交通广播",
-  "url": "https://ls-hw.qtfm.cn/live/4886.m3u8",
-  "region": "交通",
-  "rate": "四川广播 · HLS"
- },
- {
-  "id": "ah_story",
-  "name": "安徽小说评书广播",
-  "url": "https://ls-hw.qtfm.cn/live/1951.m3u8",
-  "region": "评书 · 故事",
-  "rate": "安徽广播 · HLS"
- },
- {
-  "id": "ah_opera",
-  "name": "安徽戏曲广播",
-  "url": "https://ls-hw.qtfm.cn/live/1952.m3u8",
-  "region": "戏曲",
-  "rate": "安徽广播 · HLS"
- },
- {
-  "id": "ah_music",
-  "name": "安徽音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/1947.m3u8",
-  "region": "音乐",
-  "rate": "安徽广播 · HLS"
- },
- {
-  "id": "hf_art",
-  "name": "合肥文艺广播",
-  "url": "https://ls-hw.qtfm.cn/live/1975.m3u8",
-  "region": "文艺",
-  "rate": "合肥广播 · HLS"
- },
- {
-  "id": "nj_music",
-  "name": "南京音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/4963.m3u8",
-  "region": "音乐",
-  "rate": "南京广播 · HLS"
- },
- {
-  "id": "cz_music",
-  "name": "常州音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/2799.m3u8",
-  "region": "音乐",
-  "rate": "常州广播 · HLS"
- },
- {
-  "id": "wlmq_music",
-  "name": "乌鲁木齐旅游音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/1920.m3u8",
-  "region": "音乐 · 旅游",
-  "rate": "乌鲁木齐广播 · HLS"
- },
- {
-  "id": "wlmq_news",
-  "name": "乌鲁木齐新闻广播",
-  "url": "https://ls-hw.qtfm.cn/live/1918.m3u8",
-  "region": "新闻",
-  "rate": "乌鲁木齐广播 · HLS"
- },
- {
-  "id": "ts_news",
-  "name": "唐山综合广播",
-  "url": "https://ls-hw.qtfm.cn/live/1657.m3u8",
-  "region": "综合",
-  "rate": "唐山广播 · HLS"
- },
- {
-  "id": "ts_traffic",
-  "name": "唐山交通文艺广播",
-  "url": "https://ls-hw.qtfm.cn/live/1659.m3u8",
-  "region": "交通 · 文艺",
-  "rate": "唐山广播 · HLS"
- },
- {
-  "id": "ay_traffic",
-  "name": "安阳交通广播",
-  "url": "https://ls-hw.qtfm.cn/live/2138.m3u8",
-  "region": "交通",
-  "rate": "安阳广播 · HLS"
- },
- {
-  "id": "ny_news",
-  "name": "南阳综合广播",
-  "url": "https://ls-hw.qtfm.cn/live/1213.m3u8",
-  "region": "综合",
-  "rate": "南阳广播 · HLS"
- },
- {
-  "id": "cs_music",
-  "name": "长沙音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/4930.m3u8",
-  "region": "音乐",
-  "rate": "长沙广播 · HLS"
- },
- {
-  "id": "dl_traffic",
-  "name": "大连交通广播",
-  "url": "https://ls-hw.qtfm.cn/live/3997.m3u8",
-  "region": "交通",
-  "rate": "大连广播 · HLS"
- },
- {
-  "id": "ll_news",
-  "name": "吕梁综合广播",
-  "url": "https://ls-hw.qtfm.cn/live/4020.m3u8",
-  "region": "综合",
-  "rate": "吕梁广播 · HLS"
- },
- {
-  "id": "ll_traffic",
-  "name": "吕梁交通广播",
-  "url": "https://ls-hw.qtfm.cn/live/4899.m3u8",
-  "region": "交通",
-  "rate": "吕梁广播 · HLS"
- },
- {
-  "id": "xn_news",
-  "name": "咸宁综合广播",
-  "url": "https://ls-hw.qtfm.cn/live/5067.m3u8",
-  "region": "综合",
-  "rate": "咸宁广播 · HLS"
- },
- {
-  "id": "xn_traffic",
-  "name": "咸宁交通音乐广播",
-  "url": "https://ls-hw.qtfm.cn/live/5068.m3u8",
-  "region": "交通 · 音乐",
-  "rate": "咸宁广播 · HLS"
- },
- {
-  "id": "gta_vcfm",
-  "name": "GTA Vice City FM",
-  "url": "https://audio.gtaradio.net/4/vcfm",
-  "region": "游戏音乐 · GTA IV",
-  "rate": "GTARadio · MP3"
- },
- {
-  "id": "gta_rise",
-  "name": "GTA Rise FM",
-  "url": "https://audio.gtaradio.net/3/rise",
-  "region": "游戏音乐 · GTA III",
-  "rate": "GTARadio · MP3"
- },
- {
-  "id": "gta_game",
-  "name": "GTA Game Radio",
-  "url": "https://audio.gtaradio.net/3/game",
-  "region": "游戏音乐 · GTA III",
-  "rate": "GTARadio · MP3"
- },
- {
-  "id": "gta_msx",
-  "name": "GTA MSX FM",
-  "url": "https://audio.gtaradio.net/3/msx",
-  "region": "游戏音乐 · GTA III",
-  "rate": "GTARadio · MP3"
- },
- {
-  "id": "gta_rock",
-  "name": "GTA Liberty Rock Radio",
-  "url": "https://audio.gtaradio.net/4/liberty_rock",
-  "region": "游戏音乐 · GTA IV",
-  "rate": "GTARadio · MP3"
- },
- {
-  "id": "gta_fusion",
-  "name": "GTA Fusion FM",
-  "url": "https://audio.gtaradio.net/4/fusion_fm",
-  "region": "游戏音乐 · GTA IV",
-  "rate": "GTARadio · MP3"
- },
- {
-  "id": "gta_dance",
-  "name": "GTA Electro Choc",
-  "url": "https://audio.gtaradio.net/4/dance_mix",
-  "region": "游戏音乐 · GTA IV",
-  "rate": "GTARadio · MP3"
- },
- {
-  "id": "gta_journey",
-  "name": "GTA The Journey",
-  "url": "https://audio.gtaradio.net/4/classical_ambient",
-  "region": "游戏音乐 · GTA IV",
-  "rate": "GTARadio · MP3"
- },
- {
-  "id": "rw_all",
-  "name": "Rainwave · 综合游戏音乐",
-  "url": "https://relay.rainwave.cc/all.mp3",
-  "region": "游戏音乐",
-  "rate": "Rainwave · MP3"
- },
- {
-  "id": "rw_game",
-  "name": "Rainwave · Game Music",
-  "url": "https://allrelays.rainwave.cc/game.mp3",
-  "region": "游戏音乐",
-  "rate": "Rainwave · MP3"
- },
- {
-  "id": "rw_chiptune",
-  "name": "Rainwave · Chiptunes",
-  "url": "https://allrelays.rainwave.cc/chiptune.mp3",
-  "region": "游戏音乐 · 芯片",
-  "rate": "Rainwave · MP3"
- },
- {
-  "id": "rw_ocremix",
-  "name": "Rainwave · OCRemix",
-  "url": "https://allrelays.rainwave.cc/ocremix.mp3",
-  "region": "游戏音乐 · 混音",
-  "rate": "Rainwave · MP3"
- },
- {
-  "id": "rw_covers",
-  "name": "Rainwave · Covers",
-  "url": "https://allrelays.rainwave.cc/covers.mp3",
-  "region": "游戏音乐 · 翻奏",
-  "rate": "Rainwave · MP3"
- },
- {
-  "id": "spritelayer",
-  "name": "SpriteLayer 游戏电台",
-  "url": "https://radio.spritelayerradio.com/hls/spritelayer_video_game_radio/live.m3u8",
-  "region": "游戏音乐",
-  "rate": "SpriteLayer · HLS"
- },
- {
-  "id": "modfm",
-  "name": "ModFM",
-  "url": "http://radio.modules.pl:8500/;",
-  "region": "游戏音乐 · 模组音乐",
-  "rate": "ModFM · MP3"
- },
- {
-  "id": "cpc_scene",
-  "name": "CPC Scene Radio",
-  "url": "https://a1.asurahosting.com/listen/cpc_scene_radio/radio.mp3",
-  "region": "复古游戏 · 芯片",
-  "rate": "CPC Scene · MP3"
- },
- {
-  "id": "nolife",
-  "name": "NoLife-Radio",
-  "url": "https://listen.nolife-radio.com/",
-  "region": "游戏音乐 · 法语",
-  "rate": "NoLife · MP3"
- },
- {
-  "id": "classicfm_vgm",
-  "name": "Classic FM 游戏音乐",
-  "url": "https://icecast.thisisdax.com/ClassicFM-M-Gaming",
-  "region": "游戏音乐 · 管弦",
-  "rate": "Classic FM · AAC"
- },
- {
-  "id": "vocaloid",
-  "name": "Vocaloid Radio",
-  "url": "http://198.27.74.142:8019/stream",
-  "region": "二次元 · Vocaloid",
-  "rate": "MP3"
- },
- {
-  "id": "abc_ra",
-  "name": "ABC Radio Australia",
-  "url": "https://mediaserviceslive.akamaized.net/hls/live/2038266/ramulti/masterhq.m3u8",
-  "region": "国际 · 澳大利亚",
-  "rate": "ABC · HLS"
- },
- {
-  "id": "abc_triplej",
-  "name": "ABC triple j",
-  "url": "https://mediaserviceslive.akamaized.net/hls/live/2038308/triplejnsw/master.m3u8",
-  "region": "国际 · 澳大利亚",
-  "rate": "ABC · HLS"
- },
- {
-  "id": "kexp",
-  "name": "KEXP 90.3",
-  "url": "https://kexp.streamguys1.com/kexp160.aac",
-  "region": "国际 · 美国 西雅图",
-  "rate": "KEXP · AAC"
- },
- {
-  "id": "jazz24",
-  "name": "Jazz24",
-  "url": "https://knkx-live-a.edge.audiocdn.com/6285_128k",
-  "region": "国际 · 美国 爵士",
-  "rate": "Jazz24 · MP3"
- },
- {
-  "id": "radioparadise",
-  "name": "Radio Paradise",
-  "url": "http://stream.radioparadise.com/aac-128",
-  "region": "国际 · 美国 精选",
-  "rate": "Radio Paradise · AAC"
- },
- {
-  "id": "somafm_indie",
-  "name": "SomaFM Indie Pop Rocks",
-  "url": "https://ice6.somafm.com/indiepop-128-aac",
-  "region": "国际 · 美国 独立",
-  "rate": "SomaFM · AAC"
- },
- {
-  "id": "somafm_lush",
-  "name": "SomaFM Lush",
-  "url": "https://ice6.somafm.com/lush-128-mp3",
-  "region": "国际 · 美国 人声",
-  "rate": "SomaFM · MP3"
- },
- {
-  "id": "somafm_u80",
-  "name": "SomaFM Underground 80s",
-  "url": "https://ice6.somafm.com/u80s-128-mp3",
-  "region": "国际 · 美国 80s",
-  "rate": "SomaFM · MP3"
- },
- {
-  "id": "srf_jazz",
-  "name": "Radio Swiss Jazz",
-  "url": "https://stream.srg-ssr.ch/srgssr/rsj/aac/192",
-  "region": "国际 · 瑞士 爵士",
-  "rate": "SRF · AAC"
- },
- {
-  "id": "srf_classic",
-  "name": "Radio Swiss Classic",
-  "url": "https://stream.srg-ssr.ch/srgssr/rsc_de/aac/192",
-  "region": "国际 · 瑞士 古典",
-  "rate": "SRF · AAC"
- },
- {
-  "id": "srf_pop",
-  "name": "Radio Swiss Pop",
-  "url": "https://stream.srg-ssr.ch/srgssr/rsp/mp3/128",
-  "region": "国际 · 瑞士 流行",
-  "rate": "SRF · MP3"
- },
- {
-  "id": "wqxr",
-  "name": "WQXR 105.9 古典",
-  "url": "http://stream.wqxr.org/wqxr",
-  "region": "国际 · 美国 纽约",
-  "rate": "WQXR · MP3"
- },
- {
-  "id": "npr",
-  "name": "NPR Program Stream",
-  "url": "http://npr-ice.streamguys1.com/live.mp3",
-  "region": "国际 · 美国 新闻",
-  "rate": "NPR · MP3"
- },
- {
-  "id": "wfmt",
-  "name": "WFMT 古典",
-  "url": "https://wfmt.streamguys1.com/main-source",
-  "region": "国际 · 美国 芝加哥",
-  "rate": "WFMT · AAC"
- },
- {
-  "id": "caroline",
-  "name": "Radio Caroline",
-  "url": "http://78.129.202.200:8040/;",
-  "region": "国际 · 英国 摇滚",
-  "rate": "MP3"
- },
- {
-  "id": "linn",
-  "name": "Linn Radio",
-  "url": "http://radio.linn.co.uk:8003/autodj",
-  "region": "国际 · 英国 高保真",
-  "rate": "Linn · MP3"
- },
- {
-  "id": "rmc",
-  "name": "RMC Radio Monte Carlo",
-  "url": "http://icecast.unitedradio.it/RMC.mp3",
-  "region": "国际 · 意大利",
-  "rate": "RMC · MP3"
- },
- {
-  "id": "radio105",
-  "name": "Radio 105",
-  "url": "http://icecast.unitedradio.it/Radio105.mp3",
-  "region": "国际 · 意大利",
-  "rate": "Mediaset · MP3"
- },
- {
-  "id": "npo_r1",
-  "name": "NPO Radio 1",
-  "url": "http://icecast.omroep.nl/radio1-bb-mp3",
-  "region": "国际 · 荷兰 新闻",
-  "rate": "NPO · MP3"
- },
- {
-  "id": "capital",
-  "name": "Capital FM 伦敦",
-  "url": "http://media-ice.musicradio.com/CapitalMP3",
-  "region": "国际 · 英国 流行",
-  "rate": "Global · MP3"
- },
- {
-  "id": "classicfm",
-  "name": "Classic FM",
-  "url": "http://media-ice.musicradio.com/ClassicFMMP3",
-  "region": "国际 · 英国 古典",
-  "rate": "Global · MP3"
- },
- {
-  "id": "rne_rn",
-  "name": "RNE Radio Nacional",
-  "url": "https://dispatcher.rndfnk.com/crtve/rne1/mad/mp3/high",
-  "region": "国际 · 西班牙",
-  "rate": "RNE · MP3"
- },
- {
-  "id": "kcrw",
-  "name": "KCRW Eclectic 24",
-  "url": "https://streams.kcrw.com/e24_mp3",
-  "region": "国际 · 美国 洛杉矶",
-  "rate": "KCRW · MP3"
- }
+  {
+    "id": "jinling",
+    "name": "金陵之声 FM99.7",
+    "url": "http://lzlive.vojs.cn/Hd2hIgM/92/live.m3u8?",
+    "region": "南京",
+    "rate": "官方直播"
+  },
+  {
+    "id": "geli",
+    "name": "蛤蜊讲故事",
+    "url": "http://rscdn.ajmide.com/r_2951/nglive_2951.m3u8",
+    "region": "儿童故事",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "cctv14",
+    "name": "CCTV-14 少儿频道伴音",
+    "url": "http://piccpndali.v.myalicdn.com/audio/cctv14_2.m3u8",
+    "region": "少儿",
+    "rate": "央视 · HLS"
+  },
+  {
+    "id": "jsstory",
+    "name": "江苏故事广播",
+    "url": "http://lzlive.vojs.cn/rWjyus9/92/live.m3u8?",
+    "region": "故事",
+    "rate": "江苏广播 · HLS"
+  },
+  {
+    "id": "gzteen",
+    "name": "广州青少年广播",
+    "url": "http://rscdn.ajmide.com/r_1090/nglive_1090.m3u8",
+    "region": "少儿",
+    "rate": "广州广播 · HLS"
+  },
+  {
+    "id": "masstory",
+    "name": "马鞍山生活故事广播",
+    "url": "http://rscdn.ajmide.com/r_139/nglive_139.m3u8",
+    "region": "故事",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "hebjj",
+    "name": "河北故事广播",
+    "url": "https://radio.pull.hebtv.com/live/hebjj.m3u8",
+    "region": "故事",
+    "rate": "河北广播 · HLS"
+  },
+  {
+    "id": "gzstory",
+    "name": "贵州故事广播",
+    "url": "http://satellitepull.cnr.cn/live/wx32gzgsgb/playlist.m3u8",
+    "region": "故事",
+    "rate": "央广 · HLS"
+  },
+  {
+    "id": "jsmusic",
+    "name": "江苏音乐广播 PlayFM 89.7",
+    "url": "http://lzlive.vojs.cn/jAmO6Ng/92/live.m3u8",
+    "region": "音乐",
+    "rate": "江苏广播 · HLS"
+  },
+  {
+    "id": "jsart",
+    "name": "江苏文艺广播",
+    "url": "http://lzlive.vojs.cn/pL6NkZo/92/live.m3u8",
+    "region": "文艺",
+    "rate": "江苏广播 · HLS"
+  },
+  {
+    "id": "tuili",
+    "name": "1分钟推理",
+    "url": "https://rscdn.ajmide.com/r_3183/nglive_3183.m3u8",
+    "region": "故事 · 推理",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "classic947",
+    "name": "947爱乐厅 · 中国现场",
+    "url": "https://rscdn.ajmide.com/r_3829/nglive_3829.m3u8",
+    "region": "古典音乐",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "zgzs",
+    "name": "中国之声",
+    "url": "https://ngcdn002.cnr.cn/live/zgzs/index.m3u8",
+    "region": "新闻",
+    "rate": "央广 · HLS"
+  },
+  {
+    "id": "history",
+    "name": "历史档案",
+    "url": "https://rscdn.ajmide.com/r_3179/nglive_3179.m3u8",
+    "region": "历史",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "readclassic",
+    "name": "主播读经典",
+    "url": "https://rscdn.ajmide.com/r_3169/nglive_3169.m3u8",
+    "region": "文学",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "haoxue",
+    "name": "好学电台",
+    "url": "https://rscdn.ajmide.com/r_3844/nglive_3844.m3u8",
+    "region": "知识",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "bach",
+    "name": "巴赫电台",
+    "url": "https://rscdn.ajmide.com/r_3146/nglive_3146.m3u8",
+    "region": "古典音乐",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "xj803",
+    "name": "刑警803",
+    "url": "https://rscdn.ajmide.com/r_3827/ng3827.m3u8",
+    "region": "广播剧 · 侦探",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "wenhua",
+    "name": "上海纪实 · 文化中国",
+    "url": "https://rscdn.ajmide.com/r_3171/nglive_3171.m3u8",
+    "region": "文化",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "gxart",
+    "name": "广西文艺广播 FM950",
+    "url": "https://stream.bbrtv.com:10443/hls/rCjJ4Y1MR/rCjJ4Y1MR_live.m3u8",
+    "region": "音乐 · 文艺",
+    "rate": "广西广播 · HLS"
+  },
+  {
+    "id": "yyzs",
+    "name": "音乐之声",
+    "url": "https://ngcdn001.cnr.cn/live/yyzs/index.m3u8",
+    "region": "音乐",
+    "rate": "央广 · HLS"
+  },
+  {
+    "id": "jjzs",
+    "name": "经济之声",
+    "url": "https://ngcdn001.cnr.cn/live/jjzs/index.m3u8",
+    "region": "财经",
+    "rate": "央广 · HLS"
+  },
+  {
+    "id": "jtgb",
+    "name": "中国交通广播",
+    "url": "https://ngcdn002.cnr.cn/live/gsgljtgb/index.m3u8",
+    "region": "交通",
+    "rate": "央广 · HLS"
+  },
+  {
+    "id": "hyhq",
+    "name": "中文环球广播",
+    "url": "http://sk.cri.cn/hyhq.m3u8",
+    "region": "国际",
+    "rate": "CRI · HLS"
+  },
+  {
+    "id": "nhzs",
+    "name": "南海之声",
+    "url": "http://sk.cri.cn/nhzs.m3u8",
+    "region": "资讯",
+    "rate": "CRI · HLS"
+  },
+  {
+    "id": "jsnews",
+    "name": "江苏新闻广播",
+    "url": "http://lzlive.vojs.cn/5Fo8mMX/92/live.m3u8",
+    "region": "新闻",
+    "rate": "江苏广播 · HLS"
+  },
+  {
+    "id": "jsclassic",
+    "name": "江苏经典流行音乐广播",
+    "url": "http://lzlive.vojs.cn/2wtSfrS/92/live.m3u8",
+    "region": "音乐",
+    "rate": "江苏广播 · HLS"
+  },
+  {
+    "id": "jstraffic",
+    "name": "江苏交通广播",
+    "url": "http://lzlive.vojs.cn/4TaHTeL/92/live.m3u8",
+    "region": "交通",
+    "rate": "江苏广播 · HLS"
+  },
+  {
+    "id": "jingju",
+    "name": "听 · 京剧",
+    "url": "https://rscdn.ajmide.com/r_3106/nglive_3106.m3u8",
+    "region": "戏曲",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "kunqu",
+    "name": "听 · 昆曲",
+    "url": "https://rscdn.ajmide.com/r_3115/nglive_3115.m3u8",
+    "region": "戏曲",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "huangmei",
+    "name": "听 · 黄梅戏",
+    "url": "https://rscdn.ajmide.com/r_3114/nglive_3114.m3u8",
+    "region": "戏曲",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "classic947eu",
+    "name": "947爱乐厅 · 欧洲现场",
+    "url": "https://rscdn.ajmide.com/r_3830/nglive_3830.m3u8",
+    "region": "古典音乐",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "milnews",
+    "name": "军事新闻",
+    "url": "https://rscdn.ajmide.com/r_3124/nglive_3124.m3u8",
+    "region": "军事",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "jlent",
+    "name": "吉林健康娱乐广播",
+    "url": "https://live-jlr.jlntv.cn/live/fm1019.m3u8",
+    "region": "娱乐 · 经典",
+    "rate": "吉林广播 · HLS"
+  },
+  {
+    "id": "gxzh",
+    "name": "广西综合广播",
+    "url": "https://stream.bbrtv.com:10443/hls/sIoyCf1Gg/sIoyCf1Gg_live.m3u8",
+    "region": "综合",
+    "rate": "广西广播 · HLS"
+  },
+  {
+    "id": "fs946",
+    "name": "佛山电台 · 真爱946",
+    "url": "https://radiopull.radiofoshan.com.cn/live/1400389414_BSID_42_audio.m3u8",
+    "region": "音乐 · 情感",
+    "rate": "佛山广播 · HLS"
+  },
+  {
+    "id": "ycnews",
+    "name": "宜昌新闻综合广播",
+    "url": "https://liveplay.ycrmt.cn/fm/xwt.m3u8",
+    "region": "综合",
+    "rate": "宜昌广电 · HLS"
+  },
+  {
+    "id": "njzh",
+    "name": "内江综合广播",
+    "url": "https://www.scnj.tv/hls_njtv/live/zhgb.m3u8",
+    "region": "综合",
+    "rate": "内江广播 · HLS"
+  },
+  {
+    "id": "ynmusic",
+    "name": "云南音乐广播",
+    "url": "https://gbw.ynradio.cn/radio/yygb.stream/playlist.m3u8",
+    "region": "音乐 · 文艺",
+    "rate": "云南广播 · HLS"
+  },
+  {
+    "id": "fs_zh",
+    "name": "佛山综合广播",
+    "url": "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_46_audio.m3u8",
+    "region": "综合",
+    "rate": "佛山广播 · HLS"
+  },
+  {
+    "id": "fs_nanhai",
+    "name": "佛山南海广播",
+    "url": "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_42_audio.m3u8",
+    "region": "综合",
+    "rate": "佛山广播 · HLS"
+  },
+  {
+    "id": "fs_shunde",
+    "name": "佛山顺德广播",
+    "url": "https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_44_audio.m3u8",
+    "region": "综合",
+    "rate": "佛山广播 · HLS"
+  },
+  {
+    "id": "yn_traffic",
+    "name": "云南交通之声",
+    "url": "https://gbw.ynradio.cn/radio/jtgb.stream/playlist.m3u8",
+    "region": "交通",
+    "rate": "云南广播 · HLS"
+  },
+  {
+    "id": "yn_news",
+    "name": "云南新闻广播",
+    "url": "https://gbw.ynradio.cn/radio/xwgb.stream/playlist.m3u8",
+    "region": "新闻",
+    "rate": "云南广播 · HLS"
+  },
+  {
+    "id": "yn_nation",
+    "name": "云南民族广播",
+    "url": "https://gbw.ynradio.cn/radio/mzgb.stream/playlist.m3u8",
+    "region": "民族",
+    "rate": "云南广播 · HLS"
+  },
+  {
+    "id": "yn_econ",
+    "name": "云南经济广播",
+    "url": "https://gbw.ynradio.cn/radio/jjgb.stream/playlist.m3u8",
+    "region": "财经",
+    "rate": "云南广播 · HLS"
+  },
+  {
+    "id": "yn_intl",
+    "name": "云南国际广播",
+    "url": "https://gbw.ynradio.cn/radio/gjgb.stream/playlist.m3u8",
+    "region": "国际",
+    "rate": "云南广播 · HLS"
+  },
+  {
+    "id": "klmy_cn",
+    "name": "克拉玛依汉语综合广播",
+    "url": "https://live-news.kelamayi.com.cn/hls/k926/index.m3u8",
+    "region": "综合",
+    "rate": "克拉玛依广播 · HLS"
+  },
+  {
+    "id": "klmy_music",
+    "name": "克拉玛依音乐广播",
+    "url": "https://live-news.kelamayi.com.cn/hls/k971/index.m3u8",
+    "region": "音乐",
+    "rate": "克拉玛依广播 · HLS"
+  },
+  {
+    "id": "jl_traffic",
+    "name": "吉林交通广播",
+    "url": "https://live-jlr.jlntv.cn/live/fm1038.m3u8",
+    "region": "交通",
+    "rate": "吉林广播 · HLS"
+  },
+  {
+    "id": "jl_news",
+    "name": "吉林新闻综合广播",
+    "url": "https://live-jlr.jlntv.cn/live/am738.m3u8",
+    "region": "新闻",
+    "rate": "吉林广播 · HLS"
+  },
+  {
+    "id": "jl_travel",
+    "name": "吉林旅游广播",
+    "url": "https://live-jlr.jlntv.cn/live/fm1033.m3u8",
+    "region": "旅游",
+    "rate": "吉林广播 · HLS"
+  },
+  {
+    "id": "jl_music",
+    "name": "吉林音乐广播",
+    "url": "https://live-jlr.jlntv.cn/live/fm927.m3u8",
+    "region": "音乐",
+    "rate": "吉林广播 · HLS"
+  },
+  {
+    "id": "jl_golden",
+    "name": "吉林经济广播 · 老年频率",
+    "url": "https://live-jlr.jlntv.cn/live/fm953.m3u8",
+    "region": "财经 · 老年",
+    "rate": "吉林广播 · HLS"
+  },
+  {
+    "id": "jl_info",
+    "name": "吉林资讯广播",
+    "url": "https://live-jlr.jlntv.cn/live/fm1001.m3u8",
+    "region": "资讯",
+    "rate": "吉林广播 · HLS"
+  },
+  {
+    "id": "jl_country",
+    "name": "吉林乡村广播",
+    "url": "https://live-jlr.jlntv.cn/live/fm976.m3u8",
+    "region": "乡村",
+    "rate": "吉林广播 · HLS"
+  },
+  {
+    "id": "huju",
+    "name": "听 · 沪剧",
+    "url": "https://rscdn.ajmide.com/r_3103/nglive_3103.m3u8",
+    "region": "戏曲",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "leyou",
+    "name": "乐游广播",
+    "url": "https://rscdn.ajmide.com/r_3834/nglive_3834.m3u8",
+    "region": "文旅",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "taihai",
+    "name": "台海新闻",
+    "url": "https://rscdn.ajmide.com/r_3133/nglive_3133.m3u8",
+    "region": "新闻",
+    "rate": "阿基米德 · HLS"
+  },
+  {
+    "id": "gx_traffic",
+    "name": "广西交通广播",
+    "url": "https://stream.bbrtv.com:10443/hls/scGbVLJGR/scGbVLJGR_live.m3u8",
+    "region": "交通",
+    "rate": "广西广播 · HLS"
+  },
+  {
+    "id": "gx_econ",
+    "name": "广西经济广播",
+    "url": "https://stream.bbrtv.com:10443/hls/wrr24LJGR/wrr24LJGR_live.m3u8",
+    "region": "财经",
+    "rate": "广西广播 · HLS"
+  },
+  {
+    "id": "gx_edu",
+    "name": "广西教育广播",
+    "url": "https://stream.bbrtv.com:10443/hls/I7LJVL1Gg/I7LJVL1Gg_live.m3u8",
+    "region": "教育",
+    "rate": "广西广播 · HLS"
+  },
+  {
+    "id": "beibuwan",
+    "name": "北部湾之声",
+    "url": "https://stream.bbrtv.com:10443/hls/_6ax4Y1MR/_6ax4Y1MR_live.m3u8",
+    "region": "国际",
+    "rate": "广西广播 · HLS"
+  },
+  {
+    "id": "cri905",
+    "name": "环球资讯广播",
+    "url": "https://sk.cri.cn/905.m3u8",
+    "region": "国际",
+    "rate": "CRI · HLS"
+  },
+  {
+    "id": "cri_hxfh",
+    "name": "世界华声",
+    "url": "https://sk.cri.cn/hxfh.m3u8",
+    "region": "国际",
+    "rate": "CRI · HLS"
+  },
+  {
+    "id": "cri_am846",
+    "name": "China Plus",
+    "url": "https://sk.cri.cn/am846.m3u8",
+    "region": "英语",
+    "rate": "CRI · HLS"
+  },
+  {
+    "id": "yc_traffic",
+    "name": "宜昌交通广播",
+    "url": "https://liveplay.ycrmt.cn/fm/jtt.m3u8",
+    "region": "交通",
+    "rate": "宜昌广电 · HLS"
+  },
+  {
+    "id": "yc_music",
+    "name": "宜昌音乐生活广播",
+    "url": "https://liveplay.ycrmt.cn/fm/qct.m3u8",
+    "region": "音乐",
+    "rate": "宜昌广电 · HLS"
+  },
+  {
+    "id": "nd_news",
+    "name": "宁德综合广播",
+    "url": "https://live.0593tv.cn/live/grhg5jjxnev6.m3u8",
+    "region": "综合",
+    "rate": "宁德广电 · HLS"
+  },
+  {
+    "id": "nd_traffic",
+    "name": "宁德交通旅游广播",
+    "url": "https://live.0593tv.cn/live/1x71vlpybkk5.m3u8",
+    "region": "交通",
+    "rate": "宁德广电 · HLS"
+  },
+  {
+    "id": "xm_news",
+    "name": "厦门综合广播",
+    "url": "https://rscdn.ajmide.com/r_1274/nglive_1274.m3u8",
+    "region": "综合",
+    "rate": "厦门广播 · HLS"
+  },
+  {
+    "id": "xm_music",
+    "name": "厦门音乐广播",
+    "url": "https://rscdn.ajmide.com/r_1275/nglive_1275.m3u8",
+    "region": "音乐",
+    "rate": "厦门广播 · HLS"
+  },
+  {
+    "id": "xm_traffic",
+    "name": "厦门交通旅游广播",
+    "url": "https://rscdn.ajmide.com/r_1152/nglive_1152.m3u8",
+    "region": "交通",
+    "rate": "厦门广播 · HLS"
+  },
+  {
+    "id": "nc_news",
+    "name": "南昌综合广播",
+    "url": "https://rscdn.ajmide.com/r_1277/nglive_1277.m3u8",
+    "region": "综合",
+    "rate": "南昌广播 · HLS"
+  },
+  {
+    "id": "ls_news",
+    "name": "丽水综合广播",
+    "url": "https://rscdn.ajmide.com/r_2868/nglive_2868.m3u8",
+    "region": "综合",
+    "rate": "丽水广播 · HLS"
+  },
+  {
+    "id": "ls_traffic",
+    "name": "丽水交通音乐广播",
+    "url": "https://rscdn.ajmide.com/r_2869/nglive_2869.m3u8",
+    "region": "交通 · 音乐",
+    "rate": "丽水广播 · HLS"
+  },
+  {
+    "id": "sz_traffic",
+    "name": "宿州交通广播",
+    "url": "https://rscdn.ajmide.com/r_2525/nglive_2525.m3u8",
+    "region": "交通",
+    "rate": "宿州广播 · HLS"
+  },
+  {
+    "id": "hf_travel",
+    "name": "合肥文旅广播",
+    "url": "https://rscdn.ajmide.com/r_175/nglive_175.m3u8",
+    "region": "文旅",
+    "rate": "合肥广播 · HLS"
+  },
+  {
+    "id": "sd_traffic",
+    "name": "山东交通广播",
+    "url": "http://audiolive302.iqilu.com/sdradioJiaotong/sdradio05/playlist.m3u8",
+    "region": "交通",
+    "rate": "山东广播 · HLS"
+  },
+  {
+    "id": "sd_music",
+    "name": "山东音乐广播",
+    "url": "http://audiolive302.iqilu.com/sdradioYinyue/sdradio07/playlist.m3u8",
+    "region": "音乐",
+    "rate": "山东广播 · HLS"
+  },
+  {
+    "id": "bj_art",
+    "name": "北京文艺广播",
+    "url": "https://brtv-radiolive.rbc.cn/alive/fm876.m3u8",
+    "region": "文艺",
+    "rate": "北京广播 · HLS"
+  },
+  {
+    "id": "bj_news",
+    "name": "北京新闻广播",
+    "url": "https://brtv-radiolive.rbc.cn/alive/fm945.m3u8",
+    "region": "新闻",
+    "rate": "北京广播 · HLS"
+  },
+  {
+    "id": "bj_music",
+    "name": "北京音乐广播",
+    "url": "https://brtv-radiolive.rbc.cn/alive/fm974.m3u8",
+    "region": "音乐",
+    "rate": "北京广播 · HLS"
+  },
+  {
+    "id": "bj_traffic",
+    "name": "北京交通广播",
+    "url": "https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8",
+    "region": "交通",
+    "rate": "北京广播 · HLS"
+  },
+  {
+    "id": "hifi_radio",
+    "name": "天籁之音 · Hi-Fi Radio",
+    "url": "https://play-radio-stream3.hndt.com/now/JxkyN5mR/chunklist.m3u8",
+    "region": "高保真音乐",
+    "rate": "河南网络电台 · HLS"
+  },
+  {
+    "id": "hndt_guofeng",
+    "name": "天籁之音 · 国风",
+    "url": "https://play-radio-stream3.hndt.com/now/UzPxbRaT/chunklist.m3u8",
+    "region": "国风",
+    "rate": "河南网络电台 · HLS"
+  },
+  {
+    "id": "hndt_classic",
+    "name": "天籁之音 · 经典正流行",
+    "url": "https://play-radio-stream3.hndt.com/now/WUBA5hW2/chunklist.m3u8",
+    "region": "流行经典",
+    "rate": "河南网络电台 · HLS"
+  },
+  {
+    "id": "hndt_80",
+    "name": "80后音悦台",
+    "url": "https://play-radio-stream3.hndt.com/now/SFZeH2cb/chunklist.m3u8",
+    "region": "怀旧音乐",
+    "rate": "河南网络电台 · HLS"
+  },
+  {
+    "id": "sh_traffic",
+    "name": "上海交通广播 FM105.7",
+    "url": "https://ls-hw.qtfm.cn/live/266.m3u8",
+    "region": "交通",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "sh_opera",
+    "name": "上海戏剧曲艺广播",
+    "url": "https://ls-hw.qtfm.cn/live/269.m3u8",
+    "region": "戏曲",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "sh_finance",
+    "name": "上海第一财经广播 FM90.9",
+    "url": "https://ls-hw.qtfm.cn/live/276.m3u8",
+    "region": "财经",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "sh_golden",
+    "name": "上海经典金曲广播 FM103.7",
+    "url": "https://ls-hw.qtfm.cn/live/273.m3u8",
+    "region": "金曲",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "sh_classic",
+    "name": "上海经典音乐广播 FM94.7",
+    "url": "https://ls-hw.qtfm.cn/live/267.m3u8",
+    "region": "古典音乐",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "sh_news",
+    "name": "上海新闻广播",
+    "url": "https://ls-hw.qtfm.cn/live/270.m3u8",
+    "region": "新闻",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "sh_pop101",
+    "name": "上海动感101 FM101.7",
+    "url": "https://ls-hw.qtfm.cn/live/274.m3u8",
+    "region": "音乐 · 流行",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "sh_yrd",
+    "name": "上海长三角之声 FM89.9",
+    "url": "https://ls-hw.qtfm.cn/live/275.m3u8",
+    "region": "综合",
+    "rate": "上海广播 · HLS"
+  },
+  {
+    "id": "zj_music",
+    "name": "浙江音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/4521.m3u8",
+    "region": "音乐",
+    "rate": "浙江广播 · HLS"
+  },
+  {
+    "id": "zj_econ",
+    "name": "浙江经济广播",
+    "url": "https://ls-hw.qtfm.cn/live/4519.m3u8",
+    "region": "财经",
+    "rate": "浙江广播 · HLS"
+  },
+  {
+    "id": "zj_lady",
+    "name": "浙江女主播电台",
+    "url": "https://ls-hw.qtfm.cn/live/4524.m3u8",
+    "region": "时尚",
+    "rate": "浙江广播 · HLS"
+  },
+  {
+    "id": "nb_news",
+    "name": "宁波综合广播",
+    "url": "https://ls-hw.qtfm.cn/live/1138.m3u8",
+    "region": "综合",
+    "rate": "宁波广播 · HLS"
+  },
+  {
+    "id": "nb_music",
+    "name": "宁波音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/1142.m3u8",
+    "region": "音乐",
+    "rate": "宁波广播 · HLS"
+  },
+  {
+    "id": "nb_traffic",
+    "name": "宁波交通广播",
+    "url": "https://ls-hw.qtfm.cn/live/1140.m3u8",
+    "region": "交通",
+    "rate": "宁波广播 · HLS"
+  },
+  {
+    "id": "jx_traffic",
+    "name": "嘉兴交通经济广播 FM92.2",
+    "url": "https://ls-hw.qtfm.cn/live/1135.m3u8",
+    "region": "交通 · 财经",
+    "rate": "嘉兴广播 · HLS"
+  },
+  {
+    "id": "gd_traffic",
+    "name": "广东交通之声",
+    "url": "https://ls-hw.qtfm.cn/live/1262.m3u8",
+    "region": "交通",
+    "rate": "广东广播 · HLS"
+  },
+  {
+    "id": "gd_city",
+    "name": "广东城市之声",
+    "url": "https://ls-hw.qtfm.cn/live/469.m3u8",
+    "region": "城市生活",
+    "rate": "广东广播 · HLS"
+  },
+  {
+    "id": "gd_news",
+    "name": "广东新闻广播",
+    "url": "https://ls-hw.qtfm.cn/live/1254.m3u8",
+    "region": "新闻",
+    "rate": "广东广播 · HLS"
+  },
+  {
+    "id": "gd_music",
+    "name": "广东音乐之声",
+    "url": "https://ls-hw.qtfm.cn/live/1260.m3u8",
+    "region": "音乐",
+    "rate": "广东广播 · HLS"
+  },
+  {
+    "id": "gd_stock",
+    "name": "广东股市广播",
+    "url": "https://ls-hw.qtfm.cn/live/4847.m3u8",
+    "region": "财经",
+    "rate": "广东广播 · HLS"
+  },
+  {
+    "id": "gd_sports",
+    "name": "广东文体广播",
+    "url": "https://ls-hw.qtfm.cn/live/471.m3u8",
+    "region": "体育 · 文娱",
+    "rate": "广东广播 · HLS"
+  },
+  {
+    "id": "gd_pearl",
+    "name": "广东珠江经济台",
+    "url": "https://ls-hw.qtfm.cn/live/1259.m3u8",
+    "region": "财经",
+    "rate": "广东广播 · HLS"
+  },
+  {
+    "id": "sc_city",
+    "name": "四川城市之音",
+    "url": "https://ls-hw.qtfm.cn/live/1111.m3u8",
+    "region": "城市生活",
+    "rate": "四川广播 · HLS"
+  },
+  {
+    "id": "sc_music",
+    "name": "四川音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/1110.m3u8",
+    "region": "音乐",
+    "rate": "四川广播 · HLS"
+  },
+  {
+    "id": "sc_traffic",
+    "name": "四川交通广播",
+    "url": "https://ls-hw.qtfm.cn/live/4886.m3u8",
+    "region": "交通",
+    "rate": "四川广播 · HLS"
+  },
+  {
+    "id": "ah_story",
+    "name": "安徽小说评书广播",
+    "url": "https://ls-hw.qtfm.cn/live/1951.m3u8",
+    "region": "评书 · 故事",
+    "rate": "安徽广播 · HLS"
+  },
+  {
+    "id": "ah_opera",
+    "name": "安徽戏曲广播",
+    "url": "https://ls-hw.qtfm.cn/live/1952.m3u8",
+    "region": "戏曲",
+    "rate": "安徽广播 · HLS"
+  },
+  {
+    "id": "ah_music",
+    "name": "安徽音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/1947.m3u8",
+    "region": "音乐",
+    "rate": "安徽广播 · HLS"
+  },
+  {
+    "id": "hf_art",
+    "name": "合肥文艺广播",
+    "url": "https://ls-hw.qtfm.cn/live/1975.m3u8",
+    "region": "文艺",
+    "rate": "合肥广播 · HLS"
+  },
+  {
+    "id": "nj_music",
+    "name": "南京音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/4963.m3u8",
+    "region": "音乐",
+    "rate": "南京广播 · HLS"
+  },
+  {
+    "id": "cz_music",
+    "name": "常州音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/2799.m3u8",
+    "region": "音乐",
+    "rate": "常州广播 · HLS"
+  },
+  {
+    "id": "wlmq_music",
+    "name": "乌鲁木齐旅游音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/1920.m3u8",
+    "region": "音乐 · 旅游",
+    "rate": "乌鲁木齐广播 · HLS"
+  },
+  {
+    "id": "wlmq_news",
+    "name": "乌鲁木齐新闻广播",
+    "url": "https://ls-hw.qtfm.cn/live/1918.m3u8",
+    "region": "新闻",
+    "rate": "乌鲁木齐广播 · HLS"
+  },
+  {
+    "id": "ts_news",
+    "name": "唐山综合广播",
+    "url": "https://ls-hw.qtfm.cn/live/1657.m3u8",
+    "region": "综合",
+    "rate": "唐山广播 · HLS"
+  },
+  {
+    "id": "ts_traffic",
+    "name": "唐山交通文艺广播",
+    "url": "https://ls-hw.qtfm.cn/live/1659.m3u8",
+    "region": "交通 · 文艺",
+    "rate": "唐山广播 · HLS"
+  },
+  {
+    "id": "ay_traffic",
+    "name": "安阳交通广播",
+    "url": "https://ls-hw.qtfm.cn/live/2138.m3u8",
+    "region": "交通",
+    "rate": "安阳广播 · HLS"
+  },
+  {
+    "id": "ny_news",
+    "name": "南阳综合广播",
+    "url": "https://ls-hw.qtfm.cn/live/1213.m3u8",
+    "region": "综合",
+    "rate": "南阳广播 · HLS"
+  },
+  {
+    "id": "cs_music",
+    "name": "长沙音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/4930.m3u8",
+    "region": "音乐",
+    "rate": "长沙广播 · HLS"
+  },
+  {
+    "id": "dl_traffic",
+    "name": "大连交通广播",
+    "url": "https://ls-hw.qtfm.cn/live/3997.m3u8",
+    "region": "交通",
+    "rate": "大连广播 · HLS"
+  },
+  {
+    "id": "ll_news",
+    "name": "吕梁综合广播",
+    "url": "https://ls-hw.qtfm.cn/live/4020.m3u8",
+    "region": "综合",
+    "rate": "吕梁广播 · HLS"
+  },
+  {
+    "id": "ll_traffic",
+    "name": "吕梁交通广播",
+    "url": "https://ls-hw.qtfm.cn/live/4899.m3u8",
+    "region": "交通",
+    "rate": "吕梁广播 · HLS"
+  },
+  {
+    "id": "xn_news",
+    "name": "咸宁综合广播",
+    "url": "https://ls-hw.qtfm.cn/live/5067.m3u8",
+    "region": "综合",
+    "rate": "咸宁广播 · HLS"
+  },
+  {
+    "id": "xn_traffic",
+    "name": "咸宁交通音乐广播",
+    "url": "https://ls-hw.qtfm.cn/live/5068.m3u8",
+    "region": "交通 · 音乐",
+    "rate": "咸宁广播 · HLS"
+  },
+  {
+    "id": "gta_vcfm",
+    "name": "GTA Vice City FM",
+    "url": "https://audio.gtaradio.net/4/vcfm",
+    "region": "游戏音乐 · GTA IV",
+    "rate": "GTARadio · MP3"
+  },
+  {
+    "id": "gta_rise",
+    "name": "GTA Rise FM",
+    "url": "https://audio.gtaradio.net/3/rise",
+    "region": "游戏音乐 · GTA III",
+    "rate": "GTARadio · MP3"
+  },
+  {
+    "id": "gta_game",
+    "name": "GTA Game Radio",
+    "url": "https://audio.gtaradio.net/3/game",
+    "region": "游戏音乐 · GTA III",
+    "rate": "GTARadio · MP3"
+  },
+  {
+    "id": "gta_msx",
+    "name": "GTA MSX FM",
+    "url": "https://audio.gtaradio.net/3/msx",
+    "region": "游戏音乐 · GTA III",
+    "rate": "GTARadio · MP3"
+  },
+  {
+    "id": "gta_rock",
+    "name": "GTA Liberty Rock Radio",
+    "url": "https://audio.gtaradio.net/4/liberty_rock",
+    "region": "游戏音乐 · GTA IV",
+    "rate": "GTARadio · MP3"
+  },
+  {
+    "id": "gta_fusion",
+    "name": "GTA Fusion FM",
+    "url": "https://audio.gtaradio.net/4/fusion_fm",
+    "region": "游戏音乐 · GTA IV",
+    "rate": "GTARadio · MP3"
+  },
+  {
+    "id": "gta_dance",
+    "name": "GTA Electro Choc",
+    "url": "https://audio.gtaradio.net/4/dance_mix",
+    "region": "游戏音乐 · GTA IV",
+    "rate": "GTARadio · MP3"
+  },
+  {
+    "id": "gta_journey",
+    "name": "GTA The Journey",
+    "url": "https://audio.gtaradio.net/4/classical_ambient",
+    "region": "游戏音乐 · GTA IV",
+    "rate": "GTARadio · MP3"
+  },
+  {
+    "id": "rw_all",
+    "name": "Rainwave · 综合游戏音乐",
+    "url": "https://relay.rainwave.cc/all.mp3",
+    "region": "游戏音乐",
+    "rate": "Rainwave · MP3"
+  },
+  {
+    "id": "rw_game",
+    "name": "Rainwave · Game Music",
+    "url": "https://allrelays.rainwave.cc/game.mp3",
+    "region": "游戏音乐",
+    "rate": "Rainwave · MP3"
+  },
+  {
+    "id": "rw_chiptune",
+    "name": "Rainwave · Chiptunes",
+    "url": "https://allrelays.rainwave.cc/chiptune.mp3",
+    "region": "游戏音乐 · 芯片",
+    "rate": "Rainwave · MP3"
+  },
+  {
+    "id": "rw_ocremix",
+    "name": "Rainwave · OCRemix",
+    "url": "https://allrelays.rainwave.cc/ocremix.mp3",
+    "region": "游戏音乐 · 混音",
+    "rate": "Rainwave · MP3"
+  },
+  {
+    "id": "rw_covers",
+    "name": "Rainwave · Covers",
+    "url": "https://allrelays.rainwave.cc/covers.mp3",
+    "region": "游戏音乐 · 翻奏",
+    "rate": "Rainwave · MP3"
+  },
+  {
+    "id": "spritelayer",
+    "name": "SpriteLayer 游戏电台",
+    "url": "https://radio.spritelayerradio.com/hls/spritelayer_video_game_radio/live.m3u8",
+    "region": "游戏音乐",
+    "rate": "SpriteLayer · HLS"
+  },
+  {
+    "id": "modfm",
+    "name": "ModFM",
+    "url": "http://radio.modules.pl:8500/;",
+    "region": "游戏音乐 · 模组音乐",
+    "rate": "ModFM · MP3"
+  },
+  {
+    "id": "cpc_scene",
+    "name": "CPC Scene Radio",
+    "url": "https://a1.asurahosting.com/listen/cpc_scene_radio/radio.mp3",
+    "region": "复古游戏 · 芯片",
+    "rate": "CPC Scene · MP3"
+  },
+  {
+    "id": "nolife",
+    "name": "NoLife-Radio",
+    "url": "https://listen.nolife-radio.com/",
+    "region": "游戏音乐 · 法语",
+    "rate": "NoLife · MP3"
+  },
+  {
+    "id": "classicfm_vgm",
+    "name": "Classic FM 游戏音乐",
+    "url": "https://icecast.thisisdax.com/ClassicFM-M-Gaming",
+    "region": "游戏音乐 · 管弦",
+    "rate": "Classic FM · AAC"
+  },
+  {
+    "id": "vocaloid",
+    "name": "Vocaloid Radio",
+    "url": "http://198.27.74.142:8019/stream",
+    "region": "二次元 · Vocaloid",
+    "rate": "MP3"
+  },
+  {
+    "id": "abc_ra",
+    "name": "ABC Radio Australia",
+    "url": "https://mediaserviceslive.akamaized.net/hls/live/2038266/ramulti/masterhq.m3u8",
+    "region": "国际 · 澳大利亚",
+    "rate": "ABC · HLS"
+  },
+  {
+    "id": "abc_triplej",
+    "name": "ABC triple j",
+    "url": "https://mediaserviceslive.akamaized.net/hls/live/2038308/triplejnsw/master.m3u8",
+    "region": "国际 · 澳大利亚",
+    "rate": "ABC · HLS"
+  },
+  {
+    "id": "kexp",
+    "name": "KEXP 90.3",
+    "url": "https://kexp.streamguys1.com/kexp160.aac",
+    "region": "国际 · 美国 西雅图",
+    "rate": "KEXP · AAC"
+  },
+  {
+    "id": "jazz24",
+    "name": "Jazz24",
+    "url": "https://knkx-live-a.edge.audiocdn.com/6285_128k",
+    "region": "国际 · 美国 爵士",
+    "rate": "Jazz24 · MP3"
+  },
+  {
+    "id": "radioparadise",
+    "name": "Radio Paradise",
+    "url": "http://stream.radioparadise.com/aac-128",
+    "region": "国际 · 美国 精选",
+    "rate": "Radio Paradise · AAC"
+  },
+  {
+    "id": "somafm_indie",
+    "name": "SomaFM Indie Pop Rocks",
+    "url": "https://ice6.somafm.com/indiepop-128-aac",
+    "region": "国际 · 美国 独立",
+    "rate": "SomaFM · AAC"
+  },
+  {
+    "id": "somafm_lush",
+    "name": "SomaFM Lush",
+    "url": "https://ice6.somafm.com/lush-128-mp3",
+    "region": "国际 · 美国 人声",
+    "rate": "SomaFM · MP3"
+  },
+  {
+    "id": "somafm_u80",
+    "name": "SomaFM Underground 80s",
+    "url": "https://ice6.somafm.com/u80s-128-mp3",
+    "region": "国际 · 美国 80s",
+    "rate": "SomaFM · MP3"
+  },
+  {
+    "id": "srf_jazz",
+    "name": "Radio Swiss Jazz",
+    "url": "https://stream.srg-ssr.ch/srgssr/rsj/aac/192",
+    "region": "国际 · 瑞士 爵士",
+    "rate": "SRF · AAC"
+  },
+  {
+    "id": "srf_classic",
+    "name": "Radio Swiss Classic",
+    "url": "https://stream.srg-ssr.ch/srgssr/rsc_de/aac/192",
+    "region": "国际 · 瑞士 古典",
+    "rate": "SRF · AAC"
+  },
+  {
+    "id": "srf_pop",
+    "name": "Radio Swiss Pop",
+    "url": "https://stream.srg-ssr.ch/srgssr/rsp/mp3/128",
+    "region": "国际 · 瑞士 流行",
+    "rate": "SRF · MP3"
+  },
+  {
+    "id": "wqxr",
+    "name": "WQXR 105.9 古典",
+    "url": "http://stream.wqxr.org/wqxr",
+    "region": "国际 · 美国 纽约",
+    "rate": "WQXR · MP3"
+  },
+  {
+    "id": "npr",
+    "name": "NPR Program Stream",
+    "url": "http://npr-ice.streamguys1.com/live.mp3",
+    "region": "国际 · 美国 新闻",
+    "rate": "NPR · MP3"
+  },
+  {
+    "id": "wfmt",
+    "name": "WFMT 古典",
+    "url": "https://wfmt.streamguys1.com/main-source",
+    "region": "国际 · 美国 芝加哥",
+    "rate": "WFMT · AAC"
+  },
+  {
+    "id": "caroline",
+    "name": "Radio Caroline",
+    "url": "http://78.129.202.200:8040/;",
+    "region": "国际 · 英国 摇滚",
+    "rate": "MP3"
+  },
+  {
+    "id": "linn",
+    "name": "Linn Radio",
+    "url": "http://radio.linn.co.uk:8003/autodj",
+    "region": "国际 · 英国 高保真",
+    "rate": "Linn · MP3"
+  },
+  {
+    "id": "rmc",
+    "name": "RMC Radio Monte Carlo",
+    "url": "http://icecast.unitedradio.it/RMC.mp3",
+    "region": "国际 · 意大利",
+    "rate": "RMC · MP3"
+  },
+  {
+    "id": "radio105",
+    "name": "Radio 105",
+    "url": "http://icecast.unitedradio.it/Radio105.mp3",
+    "region": "国际 · 意大利",
+    "rate": "Mediaset · MP3"
+  },
+  {
+    "id": "npo_r1",
+    "name": "NPO Radio 1",
+    "url": "http://icecast.omroep.nl/radio1-bb-mp3",
+    "region": "国际 · 荷兰 新闻",
+    "rate": "NPO · MP3"
+  },
+  {
+    "id": "capital",
+    "name": "Capital FM 伦敦",
+    "url": "http://media-ice.musicradio.com/CapitalMP3",
+    "region": "国际 · 英国 流行",
+    "rate": "Global · MP3"
+  },
+  {
+    "id": "classicfm",
+    "name": "Classic FM",
+    "url": "http://media-ice.musicradio.com/ClassicFMMP3",
+    "region": "国际 · 英国 古典",
+    "rate": "Global · MP3"
+  },
+  {
+    "id": "rne_rn",
+    "name": "RNE Radio Nacional",
+    "url": "https://dispatcher.rndfnk.com/crtve/rne1/mad/mp3/high",
+    "region": "国际 · 西班牙",
+    "rate": "RNE · MP3"
+  },
+  {
+    "id": "kcrw",
+    "name": "KCRW Eclectic 24",
+    "url": "https://streams.kcrw.com/e24_mp3",
+    "region": "国际 · 美国 洛杉矶",
+    "rate": "KCRW · MP3"
+  },
+  {
+    "id": "deyunshe",
+    "name": "德云社相声合集",
+    "url": "https://stream.zeno.fm/yqawwmweq8mtv",
+    "region": "相声",
+    "rate": "zeno.fm · MP3"
+  },
+  {
+    "id": "ahstory",
+    "name": "安徽小说评书广播",
+    "url": "https://ls-hw.qtfm.cn/live/1951/64k.m3u8",
+    "region": "评书",
+    "rate": "蜻蜓FM · HLS"
+  },
+  {
+    "id": "comedy977",
+    "name": ".977 Comedy",
+    "url": "http://26433.live.streamtheworld.com/977_COMEDY_SC",
+    "region": "国际 · 美国 喜剧",
+    "rate": "StreamTheWorld · MP3"
+  },
+  {
+    "id": "comedy104",
+    "name": "Comedy 104 Radiostorm",
+    "url": "https://ais-sa5.cdnstream1.com/b42761_64mp3",
+    "region": "国际 · 美国 喜剧",
+    "rate": "Radiostorm · MP3"
+  },
+  {
+    "id": "fm181comedy",
+    "name": "181.FM Comedy Club",
+    "url": "https://listen.181fm.com/181-comedy_128k.mp3",
+    "region": "国际 · 美国 喜剧",
+    "rate": "181.FM · MP3"
+  },
+  {
+    "id": "iheartcomedy",
+    "name": "iHeart Comedy",
+    "url": "https://stream.revma.ihrhls.com/zc4902/hls.m3u8",
+    "region": "国际 · 美国 喜剧",
+    "rate": "iHeart · HLS"
+  },
+  {
+    "id": "comedyuk",
+    "name": "ComedyUK",
+    "url": "https://stream.rcs.revma.com/cp7w38a8hxnwv",
+    "region": "国际 · 英国 喜剧",
+    "rate": "RCS · MP3"
+  },
+  {
+    "id": "rokit_bc",
+    "name": "ROKit British Comedy 1",
+    "url": "https://streaming04.liveboxstream.uk/proxy/roksta14/stream",
+    "region": "国际 · 英国 喜剧",
+    "rate": "ROKit · MP3"
+  },
+  {
+    "id": "britcom3",
+    "name": "BritCom 3 Pumpkin FM",
+    "url": "https://cast2.asurahosting.com/proxy/britcom3/stream",
+    "region": "国际 · 英国 经典喜剧",
+    "rate": "Pumpkin FM · MP3"
+  },
+  {
+    "id": "ffncomedy",
+    "name": "FFN Comedy",
+    "url": "https://ffn.stream36.radiohost.de/ffn-comedy_mp3-192",
+    "region": "国际 · 德国 喜剧",
+    "rate": "FFN · MP3"
+  },
+  {
+    "id": "radiohumor",
+    "name": "Radio Humor",
+    "url": "http://mp3stream4.abradio.cz:8000/humor128.mp3",
+    "region": "国际 · 捷克 幽默",
+    "rate": "Abradio · MP3"
+  },
+  {
+    "id": "radiocomedy",
+    "name": "Rádió Comedy",
+    "url": "https://a7.asurahosting.com/listen/radio_comedy/radio.mp3",
+    "region": "国际 · 匈牙利 喜剧",
+    "rate": "Asura · MP3"
+  },
+  {
+    "id": "zoo105",
+    "name": "Radio 105 Zoo Radio",
+    "url": "http://icy.unitedradio.it/105Zoo.mp3",
+    "region": "国际 · 意大利 喜剧",
+    "rate": "United Radio · MP3"
+  }
 ]
