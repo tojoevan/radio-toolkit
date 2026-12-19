@@ -113,7 +113,7 @@ tr:last-child td { border-bottom: 0; }
       </table>
     </div>
     <div class="hint" style="margin-top:8px">
-      检测在 OECT 本机直连源站执行（不经代理），每次约 6 秒；「播放」让代理起一个会话，设备/播放器再拉 <span class="mono">/live.m3u8</span>。
+      <span id="sweepHint"></span>检测在 OECT 本机直连源站执行（不经代理），每次约 6 秒；「播放」让代理起一个会话，设备/播放器再拉 <span class="mono">/live.m3u8</span>。
     </div>
   </section>
 </div>
@@ -220,10 +220,19 @@ async function refresh() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     S.ov = await r.json();
     $('now').textContent = '更新于 ' + (S.ov.now || '').slice(11);
-    renderProxy(S.ov); renderRows();
+    renderSweep(S.ov); renderProxy(S.ov); renderRows();
   } catch (e) {
     say('刷新失败: ' + e.message, true);
   }
+}
+
+function renderSweep(ov) {
+  var sw = ov.sweep || {};
+  if (!sw.enabled) { $('sweepHint').textContent = '后台自动检测已关闭。'; return; }
+  var label = ({ ok: '正常', warn: '部分', fail: '异常' })[sw.last_status] || sw.last_status || '';
+  var t = '后台每 ' + sw.interval + ' 秒自动检测一台';
+  if (sw.last_name) t += '（最近：' + sw.last_name + ' → ' + label + '）';
+  $('sweepHint').textContent = t + '。';
 }
 
 function post(path, body) {

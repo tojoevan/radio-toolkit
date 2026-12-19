@@ -88,6 +88,7 @@ GET  /seg/<seq>                   -> 缓存的原始分片（TS / ADTS / ID3 原
 - **代理会话**：当前源、上游清单、上游是否正常、已缓冲分片/秒数、运行时长、最近错误，可一键停止；
 - **电台检测**：列出 `stations.json` 全部电台，按 正常 / 部分 / 异常 / 未检测 筛选与搜索；每行可 **检测**（在代理主机本机直连源站实测，约 6 秒）或 **播放**（让代理起会话）；
 - 检测结果落盘到 `/opt/radio-proxy/probes.json`，重启后保留；页面每 3 秒自动刷新。
+- **后台巡检**：默认每 10 秒自动检测一台（挑最久没测过的；跳过正在检测的与当前代理正在播放的源），结果同样写入 `probes.json`，一轮 173 台约 29 分钟；`RADIO_PROXY_SWEEP=0` 可关闭，`RADIO_PROXY_SWEEP_INTERVAL` 调间隔。
 
 相关接口：
 
@@ -97,7 +98,7 @@ GET  /api/overview   代理状态 + 电台清单（含各自最近检测结果�
 POST /probe          {"url","name","seconds"} 检测单台；{"urls":[...],"names":{url:name}} 批量（最多 32，并发 6）
 ```
 
-环境变量补充：`RADIO_PROXY_STATIONS`（电台清单路径）、`RADIO_PROXY_PROBES`（结果文件路径）、`RADIO_PROXY_PROBE_SECONDS`（单次检测秒数，默认 6）。
+环境变量补充：`RADIO_PROXY_STATIONS`（电台清单路径）、`RADIO_PROXY_PROBES`（结果文件路径）、`RADIO_PROXY_PROBE_SECONDS`（单次检测秒数，默认 6）、`RADIO_PROXY_SWEEP`（后台巡检开关，默认开）、`RADIO_PROXY_SWEEP_INTERVAL`（巡检间隔秒，默认 10）。
 
 ## 数据与合规
 

@@ -53,6 +53,9 @@ STATIONS_FILE = os.environ.get("RADIO_PROXY_STATIONS") or _first_existing(
 PROBES_FILE = os.environ.get("RADIO_PROXY_PROBES", os.path.join(BASE_DIR, "probes.json"))
 UI_FILE = os.path.join(BASE_DIR, "ui.html")
 PROBE_SECONDS = float(os.environ.get("RADIO_PROXY_PROBE_SECONDS", "6"))
+SWEEP_ENABLED = os.environ.get("RADIO_PROXY_SWEEP", "1").lower() not in ("0", "false", "off", "no")
+SWEEP_INTERVAL = float(os.environ.get("RADIO_PROXY_SWEEP_INTERVAL", "10"))
+SWEEP_STATE = {"last_at": None, "last_name": None, "last_status": None}
 
 MAX_SEG_BYTES = 4 * 1024 * 1024
 MAX_PLAYLIST_BYTES = 512 * 1024
@@ -374,7 +377,45 @@ def build_overview():
         "probing": sorted(PROBES.probing),
         "stations_count": len(rows),
         "stations": rows,
+        "sweep": dict(SWEEP_STATE, enabled=SWEEP_ENABLED, interval=SWEEP_INTERVAL),
     }
+
+
+def _pick_next_station():
+    """选最久未检测的一台；跳过正在检测的与当前代理会话的源（不打扰播放）。"""
+    rows = [s for s in load_stations() if isinstance(s, dict) and s.get("url")]
+    if not rows:
+        return None
+    probes = PROBES.all()
+    cur = PROXY.session
+    cur_url = cur.src if cur else None
+    cands = [s for s in rows if s["url"] not in PROBES.probing and s["url"] != cur_url]
+    if not cands:
+        return None
+
+    def last_at(st):
+        p = probes.get(st["url"])
+        return (p or {}).get("tested_at") or ""
+
+    return min(cands, key=last_at)
+
+
+def sweep_loop():
+    log.info("后台巡检启动：每 %.0fs 检测一台（RADIO_PROXY_SWEEP=0 可关闭）", SWEEP_INTERVAL)
+    while True:
+        t0 = time.time()
+        try:
+            st = _pick_next_station()
+            if st:
+                res = do_probe(st["url"], st.get("name") or "")
+                SWEEP_STATE.update(
+                    last_at=res.get("tested_at"),
+                    last_name=st.get("name"),
+                    last_status=res.get("status"),
+                )
+        except Exception as e:
+            log.warning("后台巡检异常: %s", e)
+        time.sleep(max(1.0, SWEEP_INTERVAL - (time.time() - t0)))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -482,6 +523,8 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     log.info("radio-proxy listening on 0.0.0.0:%d public=%s", PORT, BASE)
+    if SWEEP_ENABLED:
+        threading.Thread(target=sweep_loop, name="sweep", daemon=True).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
