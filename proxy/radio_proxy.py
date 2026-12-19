@@ -399,9 +399,10 @@ class RadioProxy:
             return True
         return False
 
-    def play(self, url):
+    def play(self, url, name=""):
         if not isinstance(url, str) or not url.startswith(("http://", "https://")):
             return {"ok": False, "error": "url 必须是 http(s) 地址"}
+        name = str(name or "").strip()[:80]
         with self.op_lock:
             old = self.session
             self.session = None
@@ -412,6 +413,7 @@ class RadioProxy:
             s = Session(url)
         else:
             s = DirectSession(url)
+        s.name = name
         with self.op_lock:
             self.session = s
         s.thread.start()
@@ -422,10 +424,11 @@ class RadioProxy:
             log.warning("起播失败 %s: %s", url, err)
             return {"ok": False, "error": err}
         entry = "/live.m3u8" if s.kind == "hls" else "/live." + s.ext
-        log.info("起播(%s) %s -> 预缓冲 %dms", s.kind, url, int((time.time() - s.started) * 1000))
+        log.info("起播(%s) %s%s -> 预缓冲 %dms", s.kind, (name + " ") if name else "", url, int((time.time() - s.started) * 1000))
         return {
             "ok": True,
             "kind": s.kind,
+            "name": name,
             "playlist": BASE + entry,
             "startup_ms": int((time.time() - s.started) * 1000),
         }
@@ -434,7 +437,9 @@ class RadioProxy:
         s = self.session
         if not s:
             return {"active": False}
-        return s.status()
+        d = s.status()
+        d["name"] = getattr(s, "name", "")
+        return d
 
 
 PROXY = RadioProxy()
@@ -752,7 +757,8 @@ class Handler(BaseHTTPRequestHandler):
             body = {}
         if path == "/play":
             url = body.get("url", "") if isinstance(body, dict) else ""
-            res = PROXY.play(url)
+            name = body.get("name", "") if isinstance(body, dict) else ""
+            res = PROXY.play(url, name)
             self._json(200 if res.get("ok") else 502, res)
             return
         if path == "/stop":

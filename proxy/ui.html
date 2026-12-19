@@ -224,6 +224,7 @@ function renderProxy(ov) {
     ['运行时长', p.uptime_sec + ' 秒'],
     ['对外入口', ov.base + '/live.m3u8']
   ];
+  items.unshift(['电台', p.name || '（未命名）']);
   $('proxyInfo').innerHTML = items.map(function (kv) {
     return '<div><label>' + esc(kv[0]) + '</label><span>' + esc(kv[1]) + '</span></div>';
   }).join('');
@@ -381,7 +382,7 @@ async function playUrl(url, name) {
   }
   say('正在起播 ' + name + ' …');
   try {
-    var res = await post('/play', { url: url });
+    var res = await post('/play', { url: url, name: name });
     if (res.ok) say('已起播: ' + name + '（缓冲 ' + res.startup_ms + ' ms）');
     else say('起播失败: ' + (res.error || '未知错误'), true);
   } catch (e) { say('起播失败: ' + e.message, true); }

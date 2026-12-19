@@ -58,7 +58,7 @@ python3 --version   # 需要 3.8+
 接口（默认 `0.0.0.0:18080`）：
 
 ```text
-POST /play   {"url": "上游 m3u8 或直连流"} -> {"ok": true, "kind": "hls|direct", "playlist": "http://<host>:18080/live.m3u8 或 /live.mp3|aac|ogg", "startup_ms": ...}
+POST /play   {"url": "上游 m3u8 或直连流", "name": "可选电台名"} -> {"ok": true, "kind": "hls|direct", "name": "...", "playlist": "http://<host>:18080/live.m3u8 或 /live.mp3|aac|ogg", "startup_ms": ...}
 POST /stop                                -> {"ok": true}
 GET  /status                              -> 当前会话状态（含 kind / buffered_sec / last_error）
 GET  /live.m3u8                           -> 本地缓存分片生成的直播清单（HLS 会话）
