@@ -61,6 +61,7 @@ td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top
 tr:last-child td { border-bottom: 0; }
 .name { font-weight: 500; }
 .meta { color: var(--muted); font-size: 11px; word-break: break-all; }
+.m-sub { display: none; }
 .mono { font-family: var(--mono); font-size: 11.5px; }
 .ops { white-space: nowrap; }
 .ops button + button { margin-left: 4px; }
@@ -87,12 +88,11 @@ tr:last-child td { border-bottom: 0; }
   td { border: 0; padding: 2px 0; display: flex; gap: 8px; align-items: baseline; }
   td:first-child { display: block; padding-bottom: 6px; }
   td:nth-child(2)::before { content: '检测'; }
-  td:nth-child(3)::before { content: '类型'; }
-  td:nth-child(4)::before { content: '码率/分片'; }
-  td:nth-child(5)::before { content: '延迟'; }
   td:nth-child(6)::before { content: '错误'; }
-  td:nth-child(n+2):nth-child(-n+6)::before { flex: 0 0 64px; color: var(--muted); font-size: 11px; }
-  td:nth-child(3):empty, td:nth-child(4):empty, td:nth-child(5):empty, td.err:empty { display: none; }
+  td:nth-child(2)::before, td:nth-child(6)::before { flex: 0 0 64px; color: var(--muted); font-size: 11px; }
+  td.c-kind, td.c-rate, td.c-lat { display: none; }
+  .m-sub { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+  td.err:empty { display: none; }
   td.ops { display: flex; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
   .ops button { flex: 1; padding: 8px 10px; font-size: 13px; }
   .ops button + button { margin-left: 0; }
@@ -132,6 +132,7 @@ tr:last-child td { border-bottom: 0; }
       <div class="tabs" id="tabs">
         <button data-tab="all" class="on">全部</button>
         <button data-tab="ok">正常</button>
+        <button data-tab="warn">部分</button>
         <button data-tab="bad">异常</button>
         <button data-tab="none">未检测</button>
       </div>
@@ -157,6 +158,17 @@ var S = { ov: null, tab: 'all', q: '', busy: {} };
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
 function say(t, bad) { var m = $('msg'); m.textContent = t || ''; m.className = bad ? 'bad' : ''; if (t) setTimeout(function () { if (m.textContent === t) m.textContent = ''; }, 5000); }
+function ago(ts) {
+  if (!ts) return '';
+  var t = new Date(String(ts).replace(' ', 'T')).getTime();
+  if (isNaN(t)) return String(ts).replace('T', ' ').slice(0, 16);
+  var d = Math.max(0, (Date.now() - t) / 1000);
+  if (d < 60) return '刚刚';
+  if (d < 3600) return Math.floor(d / 60) + ' 分钟前';
+  if (d < 86400) return Math.floor(d / 3600) + ' 小时前';
+  if (d < 86400 * 30) return Math.floor(d / 86400) + ' 天前';
+  return String(ts).replace('T', ' ').slice(0, 16);
+}
 
 function statusOf(p) {
   if (!p) return { key: 'none', label: '未检测', cls: '' };
@@ -211,6 +223,7 @@ function filtered() {
   return ov.stations.filter(function (s) {
     var p = s.probe, st = statusOf(p).key;
     if (S.tab === 'ok' && st !== 'ok') return false;
+    if (S.tab === 'warn' && st !== 'warn') return false;
     if (S.tab === 'bad' && st !== 'bad') return false;
     if (S.tab === 'none' && st !== 'none') return false;
     if (!q) return true;
@@ -230,15 +243,16 @@ function renderRows() {
     var p = s.probe, st = statusOf(p), d = detail(p);
     var probing = s.probing || S.busy[s.url];
     var playing = ov.proxy && ov.proxy.active && ov.proxy.url === s.url;
-    var title = p && p.tested_at ? ' title="检测于 ' + esc(p.tested_at) + '"' : '';
+    var title = p && p.tested_at ? ' title="检测于 ' + esc(String(p.tested_at).replace('T', ' ')) + '"' : '';
     var badge = probing ? '<span class="pill warn">检测中…</span>' : '<span class="pill ' + st.cls + '"' + title + '>' + st.label + '</span>';
-    var when = p && p.tested_at ? '<div class="mono" style="color:var(--muted);font-size:11px;margin-top:3px">' + esc(String(p.tested_at).replace('T', ' ').slice(0, 16)) + '</div>' : '';
+    var when = p && p.tested_at ? '<div class="mono" style="color:var(--muted);font-size:11px;margin-top:3px"' + title + '>' + esc(ago(p.tested_at)) + '</div>' : '';
+    var sub = [d.kind, d.rate, d.lat].filter(function (x) { return x && x !== '—'; }).join(' · ');
     return '<tr>' +
-      '<td><div class="name">' + esc(s.name) + '</div><div class="meta">' + esc(s.region || '') + (s.rate ? ' · ' + esc(s.rate) : '') + '</div></td>' +
+      '<td><div class="name">' + esc(s.name) + '</div><div class="meta">' + esc(s.region || '') + (s.rate ? ' · ' + esc(s.rate) : '') + '</div><div class="m-sub mono">' + esc(sub || '—') + '</div></td>' +
       '<td>' + badge + when + '</td>' +
-      '<td class="mono">' + esc(d.kind) + '</td>' +
-      '<td class="mono">' + esc(d.rate) + '</td>' +
-      '<td class="mono">' + esc(d.lat) + '</td>' +
+      '<td class="mono c-kind">' + esc(d.kind) + '</td>' +
+      '<td class="mono c-rate">' + esc(d.rate) + '</td>' +
+      '<td class="mono c-lat">' + esc(d.lat) + '</td>' +
       '<td class="err">' + esc(d.err) + '</td>' +
       '<td class="ops"><button data-act="probe" data-url="' + esc(s.url) + '" data-name="' + esc(s.name) + '"' + (probing ? ' disabled' : '') + '>检测</button>' +
       (playing
@@ -308,6 +322,9 @@ async function probeBatch() {
 }
 
 async function playUrl(url, name) {
+  if (S.ov && S.ov.proxy && S.ov.proxy.active && S.ov.proxy.url !== url) {
+    if (!confirm('当前正在播放另一台电台，确定切换播放「' + name + '」？')) return;
+  }
   say('正在起播 ' + name + ' …');
   try {
     var res = await post('/play', { url: url });
