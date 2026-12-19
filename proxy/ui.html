@@ -146,6 +146,7 @@ tr:last-child td { border-bottom: 0; }
         <tbody id="rows"><tr><td colspan="7" class="hint">加载中…</td></tr></tbody>
       </table>
     </div>
+    <div id="moreWrap" style="display:none;margin-top:10px;text-align:center"><button id="moreBtn"></button></div>
     <div class="hint" style="margin-top:8px">
       <span id="sweepHint"></span>检测在 OECT 本机直连源站执行（不经代理），每次约 6 秒；「播放」让代理起一个会话，设备/播放器再拉 <span class="mono">/live.m3u8</span>。
     </div>
@@ -153,7 +154,7 @@ tr:last-child td { border-bottom: 0; }
 </div>
 
 <script>
-var S = { ov: null, tab: 'all', q: '', busy: {} };
+var S = { ov: null, tab: 'all', q: '', busy: {}, limit: 50, rowKeys: '', rowHtml: [] };
 
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
@@ -238,8 +239,8 @@ function renderRows() {
   $('stationSummary').textContent = '共 ' + all.length + ' 台 · 正常 ' + cnt.ok + ' · 部分 ' + cnt.warn + ' · 异常 ' + cnt.bad + ' · 未检测 ' + cnt.none;
   var rows = filtered();
   var tb = $('rows');
-  if (!rows.length) { tb.innerHTML = '<tr><td colspan="7" class="hint" style="padding:14px">没有匹配的电台</td></tr>'; return; }
-  tb.innerHTML = rows.map(function (s) {
+  var shown = rows.slice(0, S.limit);
+  var rowHtml = function (s) {
     var p = s.probe, st = statusOf(p), d = detail(p);
     var probing = s.probing || S.busy[s.url];
     var playing = ov.proxy && ov.proxy.active && ov.proxy.url === s.url;
@@ -259,7 +260,26 @@ function renderRows() {
         ? '<button data-act="stop" class="primary">停止</button>'
         : '<button data-act="play" data-url="' + esc(s.url) + '" data-name="' + esc(s.name) + '">播放</button>') +
       '</td></tr>';
-  }).join('');
+  };
+  var htmls = rows.length ? shown.map(rowHtml) : ['<tr><td colspan="7" class="hint" style="padding:14px">没有匹配的电台</td></tr>'];
+  var keys = shown.map(function (s) { return s.url; }).join('\n');
+  if (keys !== S.rowKeys) {
+    // 筛选/搜索/加载更多的结果集合变了：整表重写
+    tb.innerHTML = htmls.join('');
+    S.rowKeys = keys; S.rowHtml = htmls;
+  } else {
+    // 集合未变：只替换内容变化的行，避免滚动位置跳动
+    for (var i = 0; i < htmls.length; i++) {
+      if (htmls[i] !== S.rowHtml[i]) { tb.children[i].outerHTML = htmls[i]; S.rowHtml[i] = htmls[i]; }
+    }
+  }
+  var more = $('moreWrap');
+  if (rows.length > S.limit) {
+    more.style.display = '';
+    $('moreBtn').textContent = '显示更多（已显示 ' + shown.length + ' / ' + rows.length + '）';
+  } else {
+    more.style.display = 'none';
+  }
 }
 
 async function refresh() {
@@ -279,7 +299,7 @@ function renderSweep(ov) {
   if (!sw.enabled) { $('sweepHint').textContent = '后台自动检测已关闭。'; return; }
   if (sw.paused) { $('sweepHint').textContent = '播放缓冲不足，后台巡检暂缓（缓冲恢复后自动继续）。'; return; }
   var label = ({ ok: '正常', warn: '部分', fail: '异常' })[sw.last_status] || sw.last_status || '';
-  var t = '后台每 ' + sw.interval + ' 秒自动检测一台（跳过 ' + Math.round((sw.skip_seconds || 86400) / 3600) + ' 小时内检测过的）';
+  var t = '后台每 ' + sw.interval + ' 秒自动检测一台（正常跳过 ' + Math.round((sw.skip_ok_seconds || 604800) / 86400) + ' 天、部分/异常跳过 ' + Math.round((sw.skip_seconds || 86400) / 3600) + ' 小时内检测过的）';
   if (sw.playing) t += '，播放中以独立低优先级进程检测';
   if (sw.last_name) t += '（最近：' + sw.last_name + ' → ' + label + '）';
   $('sweepHint').textContent = t + '。';
@@ -352,10 +372,12 @@ $('refreshBtn').addEventListener('click', refresh);
 $('tabs').addEventListener('click', function (ev) {
   var b = ev.target.closest('button[data-tab]'); if (!b) return;
   S.tab = b.getAttribute('data-tab');
+  S.limit = 50;
   [].forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); });
   renderRows();
 });
-$('q').addEventListener('input', function (ev) { S.q = ev.target.value; renderRows(); });
+$('q').addEventListener('input', function (ev) { S.q = ev.target.value; S.limit = 50; renderRows(); });
+$('moreBtn').addEventListener('click', function () { S.limit += 100; renderRows(); });
 
 refresh();
 setInterval(function () { if (!document.hidden) refresh(); }, 3000);

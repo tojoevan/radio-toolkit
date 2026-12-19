@@ -58,7 +58,8 @@ UI_FILE = os.path.join(BASE_DIR, "ui.html")
 PROBE_SECONDS = float(os.environ.get("RADIO_PROXY_PROBE_SECONDS", "6"))
 SWEEP_ENABLED = os.environ.get("RADIO_PROXY_SWEEP", "1").lower() not in ("0", "false", "off", "no")
 SWEEP_INTERVAL = float(os.environ.get("RADIO_PROXY_SWEEP_INTERVAL", "10"))
-SWEEP_SKIP = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP", "86400"))  # 1 天内检测过的跳过
+SWEEP_SKIP = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP", "86400"))  # 部分/异常 1 天内检测过的跳过
+SWEEP_SKIP_OK = float(os.environ.get("RADIO_PROXY_SWEEP_SKIP_OK", "604800"))  # 正常 7 天内检测过的跳过
 SWEEP_DURING_PLAY = os.environ.get("RADIO_PROXY_SWEEP_DURING_PLAY", "1").lower() not in ("0", "false", "off", "no")
 SWEEP_MIN_BUFFER = float(os.environ.get("RADIO_PROXY_SWEEP_MIN_BUFFER", "5"))  # 播放缓冲低于此秒数时不巡检
 SWEEP_STATE = {"last_at": None, "last_name": None, "last_status": None, "last_isolated": False}
@@ -421,7 +422,8 @@ def build_overview():
         "stations_count": len(rows),
         "stations": rows,
         "sweep": dict(SWEEP_STATE, enabled=SWEEP_ENABLED, interval=SWEEP_INTERVAL,
-                      skip_seconds=SWEEP_SKIP, during_play=SWEEP_DURING_PLAY,
+                      skip_seconds=SWEEP_SKIP, skip_ok_seconds=SWEEP_SKIP_OK,
+                      during_play=SWEEP_DURING_PLAY,
                       min_buffer=SWEEP_MIN_BUFFER, playing=PROXY.session is not None,
                       paused=PROXY.session is not None and not _can_sweep()),
     }
@@ -457,8 +459,11 @@ def _pick_next_station():
 
     def stale(st):
         p = probes.get(st["url"])
-        ts = _ts((p or {}).get("tested_at") or "")
-        return (not SWEEP_SKIP) or (now - ts) >= SWEEP_SKIP
+        if not p:
+            return True
+        ts = _ts(p.get("tested_at") or "")
+        skip = SWEEP_SKIP_OK if p.get("status") == "ok" else SWEEP_SKIP
+        return skip <= 0 or (now - ts) >= skip
 
     cands = [s for s in rows if s["url"] not in PROBES.probing
              and s["url"] != cur_url and stale(s)]
