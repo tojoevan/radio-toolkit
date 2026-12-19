@@ -229,6 +229,7 @@ async function refresh() {
 function renderSweep(ov) {
   var sw = ov.sweep || {};
   if (!sw.enabled) { $('sweepHint').textContent = '后台自动检测已关闭。'; return; }
+  if (sw.paused) { $('sweepHint').textContent = '播放中，后台巡检已暂停（停止后自动继续）。'; return; }
   var label = ({ ok: '正常', warn: '部分', fail: '异常' })[sw.last_status] || sw.last_status || '';
   var t = '后台每 ' + sw.interval + ' 秒自动检测一台';
   if (sw.last_name) t += '（最近：' + sw.last_name + ' → ' + label + '）';

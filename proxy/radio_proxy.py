@@ -377,7 +377,8 @@ def build_overview():
         "probing": sorted(PROBES.probing),
         "stations_count": len(rows),
         "stations": rows,
-        "sweep": dict(SWEEP_STATE, enabled=SWEEP_ENABLED, interval=SWEEP_INTERVAL),
+        "sweep": dict(SWEEP_STATE, enabled=SWEEP_ENABLED, interval=SWEEP_INTERVAL,
+                      paused=PROXY.session is not None),
     }
 
 
@@ -405,14 +406,18 @@ def sweep_loop():
     while True:
         t0 = time.time()
         try:
-            st = _pick_next_station()
-            if st:
-                res = do_probe(st["url"], st.get("name") or "")
-                SWEEP_STATE.update(
-                    last_at=res.get("tested_at"),
-                    last_name=st.get("name"),
-                    last_status=res.get("status"),
-                )
+            if PROXY.session is not None:
+                # 正在代理播放：跳过本轮，避免与播放抢上游/带宽；停止后自动继续
+                pass
+            else:
+                st = _pick_next_station()
+                if st:
+                    res = do_probe(st["url"], st.get("name") or "")
+                    SWEEP_STATE.update(
+                        last_at=res.get("tested_at"),
+                        last_name=st.get("name"),
+                        last_status=res.get("status"),
+                    )
         except Exception as e:
             log.warning("后台巡检异常: %s", e)
         time.sleep(max(1.0, SWEEP_INTERVAL - (time.time() - t0)))
