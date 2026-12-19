@@ -67,7 +67,9 @@ tr:last-child td { border-bottom: 0; }
 .ops button + button { margin-left: 4px; }
 #msg { font-size: 12px; color: var(--muted); }
 #msg.bad { color: var(--bad); }
-.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+.pager { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; }
+.pager input[type=number] { width: 56px; padding: 4px 6px; font: inherit; font-size: 12px; text-align: center;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
 
 /* 移动端：表格每行转为卡片，隐藏表头，操作按钮铺满 */
 @media (max-width: 640px) {
@@ -98,6 +100,7 @@ tr:last-child td { border-bottom: 0; }
   .ops button { flex: 1; padding: 8px 10px; font-size: 13px; }
   .pager { gap: 8px; }
   .pager button { padding: 8px 14px; font-size: 13px; }
+  .pager input[type=number] { width: 64px; padding: 8px 6px; font-size: 14px; }
   .ops button + button { margin-left: 0; }
   tbody td[colspan] { display: block; }
 }
@@ -153,6 +156,8 @@ tr:last-child td { border-bottom: 0; }
       <button id="prevBtn" disabled>上一页</button>
       <span id="pageInfo" class="hint"></span>
       <button id="nextBtn">下一页</button>
+      <input id="pageJump" type="number" min="1" inputmode="numeric" placeholder="页码" aria-label="跳转页码">
+      <button id="jumpBtn">跳转</button>
     </div>
     <div class="hint" style="margin-top:8px">
       <span id="sweepHint"></span>检测在 OECT 本机直连源站执行（不经代理），每次约 6 秒；「播放」让代理起一个会话，设备/播放器再拉 <span class="mono">/live.m3u8</span>。
@@ -379,13 +384,7 @@ async function stopPlay() {
   await refresh();
 }
 
-function goPage(d) {
-  var rows = filtered();
-  var pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  var p = Math.min(Math.max(1, S.page + d), pages);
-  if (p === S.page) return;
-  S.page = p;
-  renderRows();
+function scrollAfterPage() {
   var wrap = document.querySelector('.table-wrap');
   if (wrap && window.innerWidth > 640) wrap.scrollTop = 0;
   if (window.innerWidth <= 640) {
@@ -393,6 +392,21 @@ function goPage(d) {
     if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: 'start' });
   }
 }
+
+function goToPage(p) {
+  p = Math.floor(Number(p));
+  if (!isFinite(p)) return false;
+  var rows = filtered();
+  var pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  p = Math.min(Math.max(1, p), pages);
+  if (p === S.page) return false;
+  S.page = p;
+  renderRows();
+  scrollAfterPage();
+  return true;
+}
+
+function goPage(d) { goToPage(S.page + d); }
 
 $('rows').addEventListener('click', function (ev) {
   var b = ev.target.closest('button[data-act]'); if (!b || b.disabled) return;
@@ -414,6 +428,14 @@ $('tabs').addEventListener('click', function (ev) {
 $('q').addEventListener('input', function (ev) { S.q = ev.target.value; S.page = 1; renderRows(); });
 $('prevBtn').addEventListener('click', function () { goPage(-1); });
 $('nextBtn').addEventListener('click', function () { goPage(1); });
+function jumpToPage() {
+  var el = $('pageJump'), v = parseInt(el.value, 10);
+  if (!v) { say('请输入页码', true); el.focus(); return; }
+  goToPage(v);
+  el.value = '';
+}
+$('jumpBtn').addEventListener('click', jumpToPage);
+$('pageJump').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') jumpToPage(); });
 
 refresh();
 setInterval(function () { if (!document.hidden) refresh(); }, 3000);
